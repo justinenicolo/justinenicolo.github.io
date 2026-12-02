@@ -3,600 +3,932 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nous nous marions! Ci sposiamo!</title>
+<title>Justine & Nicolò — 10.07.2027</title>
+<meta name="description" content="Justine & Nicolò — 10 juillet 2027, Paris">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --bg: #faf8f4;
-  --panel: #ffffff;
-  --text: #232220;
-  --muted: #6f6a60;
-  --line: #ddd7c9;
-  --accent: #52604f;
-  --accent-soft: #e4e7df;
-  --danger: #9c5b48;
+  --bg: #f2ede3;          /* papier écru */
+  --panel: #faf7f0;
+  --text: #1e1c19;        /* encre */
+  --muted: #6b665c;
+  --line: #1e1c19;
+  --soft-line: #d6cfbf;
+  --hard: 4px 4px 0 var(--text);
 
-  /* one personality color per tab */
-  --c-histoire: #b5654a;   /* terracotta */
-  --c-ceremonie: #55705f;  /* sage green */
-  --c-reception: #8a4b6b;  /* plum */
-  --c-liste: #b08a3e;      /* ochre gold */
+  --c-accueil: #1e1c19;   /* encre */
+  --c-histoire: #a24a2c;  /* brique */
+  --c-ceremonie: #34513b; /* vert bouteille */
+  --c-reception: #6b2630; /* vin nature */
+  --c-paris: #2c4a6e;     /* bleu de travail */
+  --c-rsvp: #6a6a2c;      /* olive */
+  --c-liste: #b0821f;     /* moutarde */
 
-  /* soft background tint per tab, drawn from the same colors */
-  --bg-histoire: #f7ece5;
-  --bg-ceremonie: #ecf1ea;
-  --bg-reception: #f5eaf0;
-  --bg-liste: #f9f0dd;
+  --bg-accueil: #f2ede3;
+  --bg-histoire: #f2ebe1;
+  --bg-ceremonie: #eceee3;
+  --bg-reception: #f0e9e2;
+  --bg-paris: #e9ebe6;
+  --bg-rsvp: #efeee0;
+  --bg-liste: #f3ecdb;
+
+  --tab: var(--c-accueil);
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg: #1b1a17;
-    --panel: #242320;
-    --text: #ece8df;
-    --muted: #a8a294;
-    --line: #3a382f;
-    --accent: #a3b39a;
-    --accent-soft: #2c3129;
-    --danger: #c98f7c;
 
-    --c-histoire: #d98a6a;
-    --c-ceremonie: #8fae97;
-    --c-reception: #c68bab;
-    --c-liste: #d4b06a;
-
-    --bg-histoire: #2a201b;
-    --bg-ceremonie: #1e2620;
-    --bg-reception: #271e25;
-    --bg-liste: #2a2318;
-  }
-}
-:root[data-theme="dark"]{
-  --bg: #1b1a17;
-  --panel: #242320;
-  --text: #ece8df;
-  --muted: #a8a294;
-  --line: #3a382f;
-  --accent: #a3b39a;
-  --accent-soft: #2c3129;
-  --danger: #c98f7c;
-
-  --c-histoire: #d98a6a;
-  --c-ceremonie: #8fae97;
-  --c-reception: #c68bab;
-  --c-liste: #d4b06a;
-
-  --bg-histoire: #2a201b;
-  --bg-ceremonie: #1e2620;
-  --bg-reception: #271e25;
-  --bg-liste: #2a2318;
-}
 *{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
 body{
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Times New Roman", Times, serif;
-  line-height: 1.6;
+  font-family: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.5s ease, color 0.3s ease;
+}
+/* grain de papier */
+body::before{
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.35; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body > *{ position: relative; z-index: 1; }
+
+body[data-tab="accueil"]{ background: var(--bg-accueil); --tab: var(--c-accueil); }
+body[data-tab="histoire"]{ background: var(--bg-histoire); --tab: var(--c-histoire); }
+body[data-tab="ceremonie"]{ background: var(--bg-ceremonie); --tab: var(--c-ceremonie); }
+body[data-tab="reception"]{ background: var(--bg-reception); --tab: var(--c-reception); }
+body[data-tab="paris"]{ background: var(--bg-paris); --tab: var(--c-paris); }
+body[data-tab="rsvp"]{ background: var(--bg-rsvp); --tab: var(--c-rsvp); }
+body[data-tab="liste"]{ background: var(--bg-liste); --tab: var(--c-liste); }
+
+a{ color: var(--tab); text-underline-offset: 3px; }
+.wrap{ max-width: 860px; margin: 0 auto; padding: 0 22px 80px; }
+.label, .info-card h3, .tl-date, .p-meta, .bank-row .bl, .hero-date, .kicker{
+  font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500;
+}
+
+/* ---------- Bandeau défilant ---------- */
+.ticker{
+  position: sticky; top: 0; z-index: 21; overflow: hidden; white-space: nowrap;
+  background: var(--tab); color: var(--bg); font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 6px 0; transition: background-color 0.5s ease;
+}
+.ticker span{ display: inline-block; padding-left: 100%; animation: tick 38s linear infinite; }
+@keyframes tick{ to{ transform: translateX(-100%); } }
+
+/* ---------- Header ---------- */
+header{
+  position: sticky; top: 29px; z-index: 20;
+  background: var(--bg); border-bottom: 1px solid var(--line);
   transition: background-color 0.5s ease;
 }
-body.bg-histoire{ background: var(--bg-histoire); }
-body.bg-ceremonie{ background: var(--bg-ceremonie); }
-body.bg-reception{ background: var(--bg-reception); }
-body.bg-liste{ background: var(--bg-liste); }
-.wrap{ max-width: 720px; margin: 0 auto; padding: 0 24px 80px; }
-header{ padding: 40px 0 20px; }
-.top-row{ display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-.names{ font-size: 1.9rem; letter-spacing: 0.02em; margin: 0; }
-.date-place{ margin: 6px 0 0; color: var(--muted); font-size: 1.05rem; }
-.lang-switch{ display: flex; gap: 8px; flex-shrink: 0; padding-top: 4px; }
-.lang-switch button{
-  border: 1px solid transparent; background: none; cursor: pointer;
-  font-size: 1.35rem; line-height: 1; padding: 4px 6px; border-radius: 4px;
-  opacity: 0.55; transition: opacity 0.15s ease, border-color 0.15s ease;
+body[data-tab] header{ background: inherit; }
+.header-inner{ max-width: 860px; margin: 0 auto; padding: 12px 22px 0; }
+.top-row{ display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+.monogram{
+  font-family: inherit;  font-weight: 500; font-size: 1.15rem; letter-spacing: -0.02em; white-space: nowrap; line-height: 1;
+  color: var(--text); background: none; border: none; cursor: pointer; padding: 0;
 }
-.lang-switch button:hover{ opacity: 0.85; }
-.lang-switch button[aria-pressed="true"]{ opacity: 1; border-color: var(--line); }
-.lang-switch button:focus-visible, nav button:focus-visible,
-.contribute button:focus-visible, .contribute input:focus-visible,
-.carousel-dots button:focus-visible{
-  outline: 2px solid var(--accent); outline-offset: 2px;
+.tools{ display: flex; gap: 6px; align-items: center; }
+.tools button{
+  font-family: inherit; border: 1px solid transparent; background: none; cursor: pointer;
+  font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1;
+  padding: 6px 8px; color: var(--muted); transition: color 0.15s, border-color 0.15s;
 }
-nav{ display: flex; gap: 10px; margin-top: 26px; overflow-x: auto; }
+.tools button:hover{ color: var(--text); }
+.tools button[aria-pressed="true"]{ color: var(--text); border-color: var(--line); }
+.tools button[data-lang]{ padding: 4px; opacity: 0.45; line-height: 0; }
+.tools button[data-lang] svg{ display: block; box-shadow: 0 0 0 1px rgba(0,0,0,0.15); }
+.tools button[data-lang][aria-pressed="true"]{ opacity: 1; }
+
+nav{ display: flex; gap: 2px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
+nav::-webkit-scrollbar{ display: none; }
 nav button{
-  background: none; border: none; font-family: inherit; font-size: 1.02rem;
-  color: var(--muted); cursor: pointer; padding: 8px 16px; white-space: nowrap;
-  border-radius: 999px; transition: color 0.2s ease, background-color 0.2s ease;
+  background: none; border: none; border-bottom: 2px solid transparent; font-family: inherit; font-size: 0.98rem;
+  color: var(--muted); cursor: pointer; padding: 6px 12px 10px; white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
-nav button[aria-selected="true"]{ font-weight: 600; }
-nav button[data-tab="histoire"][aria-selected="true"]{ color: var(--c-histoire); background: color-mix(in srgb, var(--c-histoire) 16%, transparent); }
-nav button[data-tab="ceremonie"][aria-selected="true"]{ color: var(--c-ceremonie); background: color-mix(in srgb, var(--c-ceremonie) 16%, transparent); }
-nav button[data-tab="reception"][aria-selected="true"]{ color: var(--c-reception); background: color-mix(in srgb, var(--c-reception) 16%, transparent); }
-nav button[data-tab="liste"][aria-selected="true"]{ color: var(--c-liste); background: color-mix(in srgb, var(--c-liste) 16%, transparent); }
-main{ padding-top: 40px; }
-section{ display: none; }
-section.active{ display: block; }
-section h2{ font-size: 1.5rem; font-weight: normal; margin: 0 0 20px; }
-#histoire h2{ color: var(--c-histoire); }
-#ceremonie h2{ color: var(--c-ceremonie); }
-#reception h2{ color: var(--c-reception); }
-#liste h2{ color: var(--c-liste); }
-section p{ margin: 0 0 16px; max-width: 62ch; }
+nav button:hover{ color: var(--text); }
+nav button[aria-selected="true"]{ color: var(--tab); border-bottom-color: var(--tab); font-weight: 500; }
+button:focus-visible, a:focus-visible, input:focus-visible{ outline: 2px solid var(--tab); outline-offset: 2px; }
 
-/* photo carousel: several photos sharing one frame, fading in place */
+/* ---------- Sections ---------- */
+main{ padding-top: 44px; }
+main > section{ display: none; }
+main > section.active{ display: block; animation: sectionIn 0.45s ease both; }
+@keyframes sectionIn{ from{ opacity: 0; transform: translateY(10px); } to{ opacity: 1; transform: none; } }
+
+.kicker{ display: block; color: var(--tab); margin-bottom: 6px; }
+section h2{
+  font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 500; margin: 0 0 22px; color: var(--text); line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+section h2 em{ color: var(--tab); }
+section p{ margin: 0 0 16px; }
+.lead{ font-size: 1.1rem;  color: var(--muted); max-width: 52ch; }
+
+.reveal{ opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.in{ opacity: 1; transform: none; }
+
+/* ---------- Accueil ---------- */
+#accueil{ text-align: left; }
+.hero{ display: grid; gap: 28px; align-items: end; grid-template-columns: 1fr; margin-bottom: 36px; }
+@media (min-width: 760px){ .hero{ grid-template-columns: 1.1fr 1fr; } }
+.hero-names{
+  font-weight: 500; font-size: clamp(2.8rem, 10vw, 4.8rem); line-height: 1; margin: 0;
+  letter-spacing: -0.045em;
+}
+.hero-names .amp{ color: var(--c-histoire); font-weight: 300; }
+.hero-date{ color: var(--text); margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.hero-date::before{ content: ""; width: 34px; height: 1px; background: var(--text); align-self: center; }
+.gif-frame{
+  position: relative; width: 100%; margin: 0; overflow: hidden; background: var(--panel);
+  aspect-ratio: 4 / 5; border: 1px solid var(--line); box-shadow: var(--hard); transform: rotate(1.2deg);
+}
+em{ font-style: normal; }
+.gif-frame img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.gif-frame .ph{
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--muted);  padding: 30px; gap: 8px; text-align: center;
+}
+.gif-frame .ph span{ font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; font-style: normal; }
+
+.hero{ margin-bottom: 48px; }
+
+.quick-links{ display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; text-align: left; }
+.quick-card{
+  background: var(--panel); border: 1px solid var(--line); padding: 16px 18px 18px; cursor: pointer;
+  font-family: inherit; font-size: inherit; color: var(--text); text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.quick-card:hover{ transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--qc); }
+.quick-card .qi{ display: block; font-size: 0.74rem; letter-spacing: 0.16em; color: var(--qc); margin-bottom: 18px; font-weight: 500; }
+.quick-card .qt{ display: block; font-size: 1.3rem; line-height: 1.15; margin-bottom: 4px; }
+.quick-card .qs{ display: block; font-size: 0.92rem; color: var(--muted); }
+.quick-card .qt::after{ content: " →"; color: var(--qc); }
+
+/* ---------- Carousel ---------- */
 .carousel-frame{
-  position: relative; width: 100%; aspect-ratio: 4 / 3; border: 1px dashed var(--line);
-  border-radius: 2px; overflow: hidden; background: var(--panel); margin: 4px 0 22px;
+  position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--panel);
+  margin: 4px 0 30px; border: 1px solid var(--line); box-shadow: var(--hard); touch-action: pan-y;
 }
-.carousel-frame.wide{ aspect-ratio: 16/9; }
-.carousel-frame.square{ aspect-ratio: 1/1; margin: 0 0 14px; }
-.carousel-frame .slide{ position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s ease; }
+.carousel-frame .slide{ position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; }
 .carousel-frame .slide.active{ opacity: 1; }
-.carousel-frame .slide img{ width: 100%; height: 100%; object-fit: cover; display: block; }
-.carousel-frame .slide.placeholder{ display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.95rem; text-align: center; padding: 12px; }
-.carousel-dots{
-  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
-  display: flex; gap: 7px; background: rgba(0,0,0,0.28); padding: 5px 9px; border-radius: 12px;
+.carousel-frame .slide img{ width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.9) contrast(1.02); }
+.carousel-frame .slide.placeholder{ display: flex; align-items: center; justify-content: center; color: var(--muted);  }
+.carousel-dots{ position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
+.carousel-dots button{ width: 18px; height: 3px; border: none; padding: 0; cursor: pointer; background: rgba(255,255,255,0.55); }
+.carousel-dots button[aria-current="true"]{ background: #fff; width: 30px; }
+.carousel-arrow{
+  position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px;
+  border: 1px solid #1e1c19; background: #f2ede3; color: #1e1c19; cursor: pointer; font-size: 1.1rem; font-family: inherit;
+  opacity: 0; transition: opacity 0.2s ease;
 }
-.carousel-dots button{
-  width: 7px; height: 7px; border-radius: 50%; border: none; padding: 0; cursor: pointer;
-  background: rgba(255,255,255,0.5);
-}
-.carousel-dots button[aria-current="true"]{ background: #ffffff; }
+.carousel-frame:hover .carousel-arrow, .carousel-arrow:focus-visible{ opacity: 1; }
+.carousel-arrow.prev{ left: 12px; } .carousel-arrow.next{ right: 12px; }
+@media (hover: none){ .carousel-arrow{ opacity: 0.9; } }
 
-.infoblock{ border-left: 3px solid var(--line); padding: 4px 0 4px 16px; margin: 22px 0; }
-#ceremonie .infoblock{ border-left-color: var(--c-ceremonie); }
-#reception .infoblock{ border-left-color: var(--c-reception); }
-.infoblock h3{ margin: 0 0 6px; font-size: 1.05rem; font-weight: normal; }
-.infoblock p{ margin: 0; color: var(--muted); }
-.registry-intro{ margin-bottom: 28px; }
-.registry-grid{ display: grid; grid-template-columns: 1fr; gap: 28px; }
-@media (min-width: 560px){ .registry-grid{ grid-template-columns: 1fr 1fr; } }
-.item-card{ border: 1px solid var(--line); background: var(--panel); padding: 16px; display: flex; flex-direction: column; }
-.item-card h3{ margin: 0 0 4px; font-weight: normal; font-size: 1.1rem; }
-.item-price-line{ color: var(--muted); font-size: 0.92rem; margin-bottom: 10px; }
-.progress-track{ height: 6px; background: var(--accent-soft); border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
-.progress-fill{ height: 100%; background: var(--c-liste); width: 0%; transition: width 0.3s ease; }
-.item-status{ font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
-.item-status strong{ color: var(--text); }
-.contribute{ display: flex; gap: 8px; margin-top: auto; }
-.contribute input{
-  flex: 1; min-width: 0; font-family: inherit; font-size: 1rem; padding: 7px 8px;
-  border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 2px;
+/* ---------- Histoire ---------- */
+.timeline{ margin: 10px 0 0; }
+.tl-item{ display: grid; grid-template-columns: 1fr; gap: 4px; padding: 22px 0; border-top: 1px solid var(--soft-line); }
+@media (min-width: 640px){ .tl-item{ grid-template-columns: 170px 1fr; gap: 24px; } }
+.tl-num{ font-size: 2.4rem; font-weight: 300; line-height: 1; color: var(--c-histoire);  }
+.tl-date{ color: var(--muted); margin-top: 6px; display: block; }
+.tl-item p{ margin: 0; }
+
+/* ---------- Info ---------- */
+.info-grid{ display: grid; grid-template-columns: 1fr; margin: 8px 0 26px; border-top: 1px solid var(--line); }
+@media (min-width: 620px){ .info-grid{ grid-template-columns: 1fr 1fr; } .info-grid .span2{ grid-column: span 2; } }
+.info-card{ padding: 16px 4px; border-bottom: 1px solid var(--line); }
+@media (min-width: 620px){ .info-card:not(.span2):first-child{ border-right: 1px solid var(--line); } .info-card:not(.span2):nth-child(2){ padding-left: 20px; } }
+.info-card h3{ margin: 0 0 4px; color: var(--tab); }
+.info-card p{ margin: 0; font-size: 1.15rem; }
+
+.btn-row{ display: flex; gap: 12px; flex-wrap: wrap; margin: 4px 0 10px; }
+.btn{
+  display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-size: 0.82rem;
+  letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500;
+  padding: 12px 20px; cursor: pointer; text-decoration: none;
+  border: 1px solid var(--line); background: var(--tab); color: var(--bg);
+  box-shadow: 3px 3px 0 var(--text); transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.contribute button{
-  font-family: inherit; font-size: 0.95rem; padding: 7px 14px; border: 1px solid var(--c-liste);
-  background: var(--c-liste); color: var(--panel); cursor: pointer; border-radius: 2px; white-space: nowrap;
+.btn:hover{ transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--text); }
+.btn:active{ transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--text); }
+.btn.ghost{ background: var(--panel); color: var(--text); }
+.btn.big{ font-size: 0.95rem; padding: 16px 30px; }
+
+/* ---------- Paris ---------- */
+.chips{ display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 24px; }
+.chip{
+  font-family: inherit; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 14px; cursor: pointer;
+  border: 1px solid var(--line); background: transparent; color: var(--text); transition: all 0.15s ease;
 }
-.contribute button:hover{ opacity: 0.9; }
-.item-card.complete .contribute{ display: none; }
-.item-card.complete .item-status{ color: var(--c-liste); }
-.thankyou{ font-size: 0.88rem; color: var(--c-liste); margin-top: 8px; display: none; }
-.item-card.complete .thankyou{ display: block; }
-.error-msg{ font-size: 0.82rem; color: var(--danger); margin-top: 6px; display: none; }
-.error-msg.show{ display: block; }
-footer{ margin-top: 60px; padding-top: 20px; color: var(--muted); font-size: 0.9rem; text-align: center; }
-@media (prefers-reduced-motion: reduce){ *{ transition: none !important; } }
+.chip:hover{ background: var(--panel); }
+.chip[aria-pressed="true"]{ background: var(--text); color: var(--bg); }
+.paris-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.place{
+  position: relative; padding: 18px 18px 20px; display: flex; flex-direction: column;
+  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; transition: background-color 0.2s ease;
+}
+.place:hover{ background: var(--panel); }
+.place .p-icon{ font-size: 1.9rem; font-weight: 300;  line-height: 1; color: var(--c-paris); margin-bottom: 14px; }
+.place h3{ margin: 0 0 2px; font-weight: 500; font-size: 1.2rem; line-height: 1.2; }
+.place .p-meta{ color: var(--muted); margin-bottom: 10px; }
+.place p{ margin: 0 0 14px; font-size: 0.98rem; color: var(--muted); }
+.place a{ margin-top: auto; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; font-weight: 500; }
+.place a:hover{ text-decoration: underline; }
+.place .near{
+  position: absolute; top: 18px; right: 16px; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 3px 8px; border: 1px solid var(--c-paris); color: var(--c-paris); transform: rotate(3deg);
+}
+.tips{ margin-top: 34px; padding: 20px 24px; border: 1px solid var(--line); background: var(--panel); box-shadow: var(--hard); }
+.tips h3{ margin: 0 0 10px; font-weight: 400; font-size: 1.4rem;  }
+.tips ul{ margin: 0; padding: 0; list-style: none; }
+.tips li{ margin-bottom: 8px; padding-left: 26px; position: relative; }
+.tips li::before{ content: "→"; position: absolute; left: 0; color: var(--c-paris); }
+
+/* ---------- RSVP ---------- */
+.rsvp-card{ text-align: left; background: var(--panel); padding: 36px 30px; border: 1px solid var(--line); box-shadow: var(--hard); }
+.rsvp-deadline{ display: inline-block; margin: 4px 0 26px; padding: 5px 12px; border: 1px dashed var(--c-rsvp); color: var(--c-rsvp); font-size: 0.95rem; }
+.rsvp-steps{ display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin: 34px 0 0; padding-top: 22px; border-top: 1px solid var(--soft-line); }
+.rsvp-step{ display: flex; gap: 12px; align-items: baseline; }
+.rsvp-step b{ font-weight: 300;  font-size: 1.8rem; color: var(--c-rsvp); line-height: 1; }
+
+/* ---------- Cadeau ---------- */
+.gift-card{ background: var(--panel); padding: 34px 30px; border: 1px solid var(--line); box-shadow: var(--hard); }
+.gift-msg{ max-width: 58ch; margin: 0 0 24px; }
+.bank{ display: grid; border-top: 1px solid var(--line); }
+.bank-row{ display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--soft-line); }
+.bank-row .bl{ color: var(--c-liste); display: block; }
+.bank-row .bv{ font-size: 1.05rem; word-break: break-all; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.copy-btn{
+  flex-shrink: 0; font-family: inherit; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
+  padding: 6px 12px; border: 1px solid var(--line); background: transparent; color: var(--text); transition: all 0.15s ease;
+}
+.copy-btn:hover, .copy-btn.done{ background: var(--c-liste); border-color: var(--c-liste); color: #fff; }
+.bank-group-title{ margin: 26px 0 8px; font-size: 1.25rem;  }
+
+/* ---------- Footer ---------- */
+footer{ margin-top: 80px; padding-top: 22px; color: var(--muted); font-size: 0.95rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+footer .sig{  color: var(--text); }
+
+.toast{
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 40px); opacity: 0; z-index: 50;
+  background: var(--text); color: var(--bg); padding: 9px 20px; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+  transition: all 0.3s ease; pointer-events: none;
+}
+.toast.show{ transform: translate(-50%, 0); opacity: 1; }
+.to-top{
+  position: fixed; right: 18px; bottom: 18px; z-index: 30; width: 44px; height: 44px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; font-size: 1.1rem; font-family: inherit;
+  box-shadow: 3px 3px 0 var(--text); opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+}
+.to-top.show{ opacity: 1; pointer-events: auto; }
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation: none !important; transition: none !important; }
+  .reveal{ opacity: 1; transform: none; }
+  html{ scroll-behavior: auto; }
+}
 </style>
 </head>
-<body>
-<div class="wrap">
+<body data-tab="accueil">
 
-  <header>
+<div class="ticker" aria-hidden="true"><span id="ticker-text"></span></div>
+
+<header>
+  <div class="header-inner">
     <div class="top-row">
-      <div>
-        <p class="names" id="couple-names"></p>
-        <p class="date-place" id="date-line"></p>
-      </div>
-      <div class="lang-switch" role="group" aria-label="Langue / Lingua">
-        <button type="button" data-lang="fr" aria-pressed="true" title="Français" aria-label="Français">🇫🇷</button>
-        <button type="button" data-lang="it" aria-pressed="false" title="Italiano" aria-label="Italiano">🇮🇹</button>
+      <div class="tools">
+        <div role="group" aria-label="Langue / Lingua" style="display:flex;gap:4px">
+          <button type="button" data-lang="fr" aria-pressed="true" title="Français" aria-label="Français"><svg width="24" height="16" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></svg></button>
+          <button type="button" data-lang="it" aria-pressed="false" title="Italiano" aria-label="Italiano"><svg width="24" height="16" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg></button>
+        </div>
       </div>
     </div>
     <nav role="tablist" aria-label="Sections">
-      <button type="button" role="tab" data-tab="histoire" aria-selected="true" data-nav="histoire"></button>
-      <button type="button" role="tab" data-tab="ceremonie" aria-selected="false" data-nav="ceremonie"></button>
-      <button type="button" role="tab" data-tab="reception" aria-selected="false" data-nav="reception"></button>
-      <button type="button" role="tab" data-tab="liste" aria-selected="false" data-nav="liste"></button>
+      <button type="button" role="tab" data-tab="accueil" aria-selected="true"></button>
+      <button type="button" role="tab" data-tab="histoire" aria-selected="false"></button>
+      <button type="button" role="tab" data-tab="ceremonie" aria-selected="false"></button>
+      <button type="button" role="tab" data-tab="reception" aria-selected="false"></button>
+      <button type="button" role="tab" data-tab="paris" aria-selected="false"></button>
+      <button type="button" role="tab" data-tab="rsvp" aria-selected="false"></button>
+      <button type="button" role="tab" data-tab="liste" aria-selected="false"></button>
     </nav>
-  </header>
+  </div>
+</header>
 
+<div class="wrap">
   <main>
-    <section id="histoire" class="active">
-      <h2 id="histoire-title"></h2>
+
+    <!-- ACCUEIL -->
+    <section id="accueil" class="active" role="tabpanel">
+      <div class="hero">
+        <div>
+          <span class="kicker" id="hero-kicker"></span>
+          <h1 class="hero-names">Justine<br><span class="amp">&amp;</span> Nicolò</h1>
+          <p class="hero-date" id="hero-date"></p>
+        </div>
+        <div class="gif-frame reveal" id="gif-frame"></div>
+      </div>
+      <div class="quick-links" id="quick-links"></div>
+    </section>
+
+    <!-- HISTOIRE -->
+    <section id="histoire" role="tabpanel">
+      <h2 data-t="histoire.title"></h2>
       <div id="histoire-photo"></div>
-      <div id="histoire-text"></div>
+      <div class="timeline" id="histoire-text"></div>
     </section>
 
-    <section id="ceremonie">
-      <h2 id="ceremonie-title"></h2>
-      <p id="ceremonie-intro"></p>
+    <!-- CEREMONIE -->
+    <section id="ceremonie" role="tabpanel">
+      <h2 data-t="ceremonie.title"></h2>
+      <p class="lead" data-t="ceremonie.intro"></p>
       <div id="ceremonie-photo"></div>
-      <div class="infoblock"><h3 id="ceremonie-heure-label"></h3><p id="ceremonie-heure-value"></p></div>
-      <div class="infoblock"><h3 id="ceremonie-lieu-label"></h3><p id="ceremonie-lieu-value"></p></div>
+      <div class="info-grid">
+        <div class="info-card reveal"><h3 data-t="ceremonie.heure.label"></h3><p data-t="ceremonie.heure.value"></p></div>
+        <div class="info-card reveal"><h3 data-t="ceremonie.acces.label"></h3><p data-t="ceremonie.acces.value"></p></div>
+        <div class="info-card reveal span2"><h3 data-t="ceremonie.lieu.label"></h3><p data-t="ceremonie.lieu.value"></p></div>
+      </div>
+      <div class="btn-row">
+        <a class="btn" id="ceremonie-map" target="_blank" rel="noopener"><span data-t="ui.directions"></span></a>
+        <button class="btn ghost" type="button" id="add-cal"><span data-t="ui.calendar"></span></button>
+      </div>
     </section>
 
-    <section id="reception">
-      <h2 id="reception-title"></h2>
-      <p id="reception-intro"></p>
+    <!-- RECEPTION -->
+    <section id="reception" role="tabpanel">
+      <h2 data-t="reception.title"></h2>
+      <p class="lead" data-t="reception.intro"></p>
       <div id="reception-photo"></div>
-      <div class="infoblock"><h3 id="reception-heure-label"></h3><p id="reception-heure-value"></p></div>
-      <div class="infoblock"><h3 id="reception-lieu-label"></h3><p id="reception-lieu-value"></p></div>
-      <div class="infoblock"><h3 id="reception-programme-label"></h3><p id="reception-programme-value"></p></div>
+      <div class="info-grid">
+        <div class="info-card reveal"><h3 data-t="reception.heure.label"></h3><p data-t="reception.heure.value"></p></div>
+        <div class="info-card reveal"><h3 data-t="reception.lieu.label"></h3><p data-t="reception.lieu.value"></p></div>
+        <div class="info-card reveal span2"><h3 data-t="reception.programme.label"></h3><p data-t="reception.programme.value"></p></div>
+      </div>
+      <div class="btn-row" id="reception-map-row">
+        <a class="btn" id="reception-map" target="_blank" rel="noopener"><span data-t="ui.directions"></span></a>
+      </div>
     </section>
 
-    <section id="liste">
-      <h2 id="registry-title"></h2>
-      <p class="registry-intro" id="registry-intro"></p>
-      <div class="registry-grid" id="registry-grid"></div>
+    <!-- PARIS -->
+    <section id="paris" role="tabpanel">
+      <h2 data-t="paris.title"></h2>
+      <p class="lead" data-t="paris.intro"></p>
+      <div class="chips" id="paris-chips" role="group"></div>
+      <div class="paris-grid" id="paris-grid"></div>
+      <div class="tips reveal">
+        <h3 data-t="paris.tipsTitle"></h3>
+        <ul id="paris-tips"></ul>
+      </div>
     </section>
+
+    <!-- RSVP -->
+    <section id="rsvp" role="tabpanel">
+      <h2 data-t="rsvp.title"></h2>
+      <div class="rsvp-card reveal">
+        <p class="lead" data-t="rsvp.intro"></p>
+        <span class="rsvp-deadline" data-t="rsvp.deadline"></span><br>
+        <a class="btn big" id="rsvp-link" target="_blank" rel="noopener"><span data-t="rsvp.button"></span></a>
+        <div class="rsvp-steps" id="rsvp-steps"></div>
+      </div>
+    </section>
+
+    <!-- LISTE DE NOCES / CADEAU -->
+    <section id="liste" role="tabpanel">
+      <h2 data-t="liste.title"></h2>
+      <div class="gift-card reveal">
+        <p class="gift-msg" data-t="liste.message"></p>
+        <div id="bank-details"></div>
+        <p class="gift-msg" style="margin-top:22px;margin-bottom:0" data-t="liste.thanks"></p>
+      </div>
+    </section>
+
   </main>
 
-  <footer id="site-footer"></footer>
+  <footer>
+    <span data-t="footer"></span>
+    <span class="sig">Justine &amp; Nicolò — Paris, 10.07.2027</span>
+  </footer>
 </div>
 
-<!-- Shared contribution totals live here. Updating this and re-publishing
-     the page (via the "artifact" capability) is what makes a contribution
-     visible to everyone who opens the site afterwards, not just this device. -->
-<script type="application/json" id="registry-state">{}</script>
+<button class="to-top" id="to-top" type="button" aria-label="↑">↑</button>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 /* ============================================================
-   CONTENU DU SITE 
+   RÉGLAGES — à modifier ici
+   ============================================================ */
+var SETTINGS = {
+  // GIF de la page d'accueil : déposez le fichier dans le dépôt
+  // à ce chemin (ou changez le chemin).
+  welcomeGif: "welcome.gif",
+
+  // Lien vers votre Google Form (bouton RSVP).
+  rsvpUrl: "https://forms.gle/VOTRE-LIEN-ICI",
+
+  // Date et heure de la cérémonie (heure de Paris).
+  weddingDate: "2027-07-10T14:30:00+02:00",
+
+  // Adresses utilisées pour les boutons « Itinéraire » (Google Maps).
+  // Laissez vide ("") pour masquer le bouton.
+  ceremonieMap: "Église Saint-Jean-Baptiste de Grenelle, 14 Place Étienne Pernet, 75015 Paris",
+  receptionMap: "",
+
+  // Coordonnées bancaires. Ajoutez/supprimez des comptes à volonté.
+  // Chaque ligne a un bouton « Copier ».
+  bankAccounts: [
+    {
+      title: { fr: "Compte en euros", it: "Conto in euro" },
+      rows: [
+        { label: "Titulaire / Intestatario", value: "[À COMPLÉTER]" },
+        { label: "IBAN", value: "[À COMPLÉTER]" },
+        { label: "BIC / SWIFT", value: "[À COMPLÉTER]" }
+      ]
+    },
+    {
+      title: { fr: "Compte en francs suisses", it: "Conto in franchi svizzeri" },
+      rows: [
+        { label: "Titulaire / Intestatario", value: "[À COMPLÉTER]" },
+        { label: "IBAN", value: "[À COMPLÉTER]" }
+      ]
+    }
+  ]
+};
+
+/* ============================================================
+   CONTENU DU SITE
    ============================================================ */
 var SITE_CONTENT = {
   fr: {
-    coupleNames: "Justine & Nicolò",
-    dateLine: "10 juillet 2027 — Paris",
-    intro: "Une phrase savante",
-    nav: { histoire: "Notre histoire", ceremonie: "La cérémonie", reception: "La réception", liste: "La liste de noces" },
+    nav: { accueil: "Accueil", histoire: "Notre histoire", ceremonie: "La cérémonie", reception: "La réception", paris: "Paris", rsvp: "RSVP", liste: "Liste de noces" },
+    heroDate: "Samedi 10 juillet 2027 · Paris 15e",
+    kicker: "On se marie",
+    ticker: "Justine & Nicolò  ·  10.07.2027  ·  Paris  ·  Messe 14h30  ·  Fête dès 18h  ·  Pensez au RSVP",
+    gifPlaceholder: "Le GIF arrive bientôt…",
+    quick: {
+      ceremonie: "14h30 · Saint-Jean-Baptiste de Grenelle",
+      reception: "À partir de 18h · Les Érables",
+      paris: "Nos idées pour profiter de Paris",
+      rsvp: "Dites-nous si vous venez"
+    },
+    ui: { directions: "Itinéraire", calendar: "Ajouter au calendrier", copy: "Copier", copied: "Copié !", photo: "Photo", all: "Tout", near: "près de l'église" },
     histoire: {
       title: "Notre histoire",
       photos: ["jusnic1.jpeg", "images/story-2.jpg"],
+      dates: ["Zurich", "28 avril 2024", "19 avril 2026", "10 juillet 2027"],
       paragraphs: [
         "C’est l’histoire d’un Milanais et d’une Française qui décident de commencer un tandem. Non, il ne s’agit pas de faire du vélo tandem autour de Zurich, mais bien d’apprendre la langue de l’autre. Les deux futurs amoureux se retrouvent chaque semaine : Justine commence des phrases dans un italien douteux, dépourvu d’accents toniques, tandis que Nicolò essaie d’apprendre d’autres mots que le lexique technique de l’architecture (que, par ailleurs, Justine ne comprend pas). Petit à petit, l’amour grandit dans le cœur de nos deux apprentis linguistes.",
-"Le 28 avril 2024, nous commençons notre aventure à deux !** Pas question d’arrêter le tandem : une langue, de toute façon, ça s’apprend toute la vie. Chacun apprend à connaître l’autre, mais aussi la culture qui l’accompagne. Justine découvre que les pâtes se cuisent avec un minuteur, et non au doigt mouillé. Nicolò, de son côté, apprend à apprécier le caractère français et ses lamentations incessantes sur tout et n’importe quoi. Surtout n’importe quoi.",
-"Le 19 avril 2026, sur le pont ferroviaire de la gare de Seebach, Justine demande à Nicolò de l’épouser. Oui, nous sommes un couple moderne. Et oui, le pont ferroviaire de Seebach est un incontournable romantique du canton de Zurich.",
-"Et nous y voilà ! Le 10 juillet 2027, nous nous dirons « oui » pour toujours, entourés de vous, nos amis et notre famille !"
+        "Le 28 avril 2024, nous commençons notre aventure à deux ! Pas question d’arrêter le tandem : une langue, de toute façon, ça s’apprend toute la vie. Chacun apprend à connaître l’autre, mais aussi la culture qui l’accompagne. Justine découvre que les pâtes se cuisent avec un minuteur, et non au doigt mouillé. Nicolò, de son côté, apprend à apprécier le caractère français et ses lamentations incessantes sur tout et n’importe quoi. Surtout n’importe quoi.",
+        "Le 19 avril 2026, sur le pont ferroviaire de la gare de Seebach, Justine demande à Nicolò de l’épouser. Oui, nous sommes un couple moderne. Et oui, le pont ferroviaire de Seebach est un incontournable romantique du canton de Zurich.",
+        "Et nous y voilà ! Le 10 juillet 2027, nous nous dirons « oui » pour toujours, entourés de vous, nos amis et notre famille !"
       ]
     },
     ceremonie: {
       title: "La cérémonie",
       photos: ["sjbg.jpg"],
-      intro: "La messe sera célébrée à Saint Jean-Baptiste de Grenelle, paroisse dont Justine est originaire et où elle a reçu tous ses sacrements.",
+      intro: "La messe sera célébrée à Saint-Jean-Baptiste de Grenelle, paroisse dont Justine est originaire et où elle a reçu tous ses sacrements.",
       heure: { label: "Heure", value: "14h30" },
-      lieu: { label: "Lieu", value: "Eglise Saint Jean-Baptiste de Grenelle - 14 Place Etienne Pernet, 75015 Paris (Métro ligne 8 - Félix Faure)" },
+      acces: { label: "Accès", value: "Métro ligne 8 — Félix Faure" },
+      lieu: { label: "Lieu", value: "Église Saint-Jean-Baptiste de Grenelle — 14 place Étienne Pernet, 75015 Paris" }
     },
     reception: {
       title: "La réception",
       photos: ["leserables.jpg"],
       intro: "[À COMPLÉTER — quelques mots sur la réception.]",
-      heure: { label: "Heure", value: "à partir de 18h" },
-      lieu: { label: "Lieu", value: "Les Erables" },
+      heure: { label: "Heure", value: "À partir de 18h" },
+      lieu: { label: "Lieu", value: "Les Érables" },
       programme: { label: "Programme de la soirée", value: "[À COMPLÉTER]" }
     },
-    registry: {
-      title: "La liste de noces",
-      intro: "Vous pouvez contribuer, en tout ou en partie, au montant de l'un des articles ci-dessous.",
-      goal: "Objectif", raised: "réuni", remaining: "restant", complete: "Objectif atteint",
-      placeholder: "Montant", give: "Verser", thanks: "Merci pour votre contribution !",
-      errTooMuch: "Ce montant dépasse ce qu'il reste à réunir.",
-      errInvalid: "Merci d'indiquer un montant valide.", photo: "Photo"
+    paris: {
+      title: "Que faire à Paris ?",
+      intro: "Vous venez de loin ? Restez un peu ! Voici nos idées pour profiter de la ville avant ou après la fête.",
+      cats: { monuments: "Monuments", musees: "Musées", balades: "Balades", gourmand: "Gourmandises" },
+      tipsTitle: "Conseils pratiques",
+      tips: [
+        "Le métro est le moyen le plus simple de se déplacer : achetez vos tickets sur l'application Bonjour RATP ou rechargez un passe Navigo Easy.",
+        "En juillet, il peut faire très chaud : pensez à une bouteille d'eau et à un éventail pour l'église !",
+        "Pour le Louvre, la tour Eiffel ou la Sainte-Chapelle, réservez vos billets en ligne à l'avance.",
+        "Le dimanche, de nombreux commerces sont fermés, mais les marchés et les musées sont ouverts."
+      ]
+    },
+    rsvp: {
+      title: "RSVP",
+      intro: "Pour nous aider à tout organiser (et à commander assez de vin), dites-nous si vous venez via ce court formulaire.",
+      deadline: "Réponse souhaitée avant le [À COMPLÉTER]",
+      button: "Répondre à l'invitation",
+      steps: ["Cliquez sur le bouton ci-dessus", "Indiquez qui vient avec vous", "Signalez vos éventuelles allergies ou régimes"]
+    },
+    liste: {
+      title: "Liste de noces",
+      message: "[À COMPLÉTER — votre message. Par exemple : « Si vous souhaitez nous faire un cadeau, une participation à notre voyage de noces nous ferait très plaisir. Vous trouverez ci-dessous nos coordonnées bancaires. »]",
+      thanks: "Merci pour votre générosité !"
     },
     footer: "Merci d'être à nos côtés."
   },
+
   it: {
-    coupleNames: "Justine & Nicolò",
-    dateLine: "10 luglio 2027 — Parigi",
-    nav: { histoire: "La nostra storia", ceremonie: "La cerimonia", reception: "Il ricevimento", liste: "Lista nozze" },
+    nav: { accueil: "Home", histoire: "La nostra storia", ceremonie: "La cerimonia", reception: "Il ricevimento", paris: "Parigi", rsvp: "RSVP", liste: "Lista nozze" },
+    heroDate: "Sabato 10 luglio 2027 · Parigi 15e",
+    kicker: "Ci sposiamo",
+    ticker: "Justine & Nicolò  ·  10.07.2027  ·  Parigi  ·  Messa ore 14:30  ·  Festa dalle 18  ·  Ricordatevi l'RSVP",
+    gifPlaceholder: "La GIF arriverà presto…",
+    quick: {
+      ceremonie: "14:30 · Saint-Jean-Baptiste de Grenelle",
+      reception: "Dalle 18 · Les Érables",
+      paris: "Le nostre idee per godersi Parigi",
+      rsvp: "Fateci sapere se venite"
+    },
+    ui: { directions: "Indicazioni", calendar: "Aggiungi al calendario", copy: "Copia", copied: "Copiato!", photo: "Foto", all: "Tutto", near: "vicino alla chiesa" },
     histoire: {
       title: "La nostra storia",
       photos: ["jusnic1.jpeg", "images/story-2.jpg"],
+      dates: ["Zurigo", "28 aprile 2024", "19 aprile 2026", "10 luglio 2027"],
       paragraphs: [
         "È la storia di un milanese e di una francese che decidono di iniziare un tandem linguistico. No, non si tratta di andare in giro per Zurigo in bicicletta tandem, ma di imparare la lingua dell’altro. I due futuri innamorati si incontrano ogni settimana: Justine inizia frasi in un italiano piuttosto discutibile, privo di accenti tonici, mentre Nicolò cerca di imparare parole diverse dal lessico tecnico dell’architettura (che, peraltro, Justine non capisce). A poco a poco, l’amore cresce nel cuore dei nostri due apprendisti linguisti.",
-"Il 28 aprile 2024, iniziamo la nostra avventura insieme! Niente di interrompere il tandem: una lingua, dopotutto, si impara per tutta la vita. Ognuno impara a conoscere l’altro, ma anche la cultura che lo accompagna. Justine scopre che la pasta si cuoce con il timer, e non affidandosi al tatto e all’intuizione. Nicolò, dal canto suo, impara ad apprezzare il carattere francese e le sue lamentele incessanti su tutto e su niente. Soprattutto su niente.",
-"Il 19 aprile 2026, sul ponte ferroviario della stazione di Seebach, Justine chiede a Nicolò di sposarla. Sì, siamo una coppia moderna. E sì, il ponte ferroviario di Seebach è una tappa romantica imperdibile del Canton Zurigo.",
-"Ed eccoci qui! Il 10 luglio 2027, ci diremo «sì» per sempre, circondati da voi, i nostri amici e la nostra famiglia!"
+        "Il 28 aprile 2024, iniziamo la nostra avventura insieme! Nessuna intenzione di interrompere il tandem: una lingua, dopotutto, si impara per tutta la vita. Ognuno impara a conoscere l’altro, ma anche la cultura che lo accompagna. Justine scopre che la pasta si cuoce con il timer, e non affidandosi al tatto e all’intuizione. Nicolò, dal canto suo, impara ad apprezzare il carattere francese e le sue lamentele incessanti su tutto e su niente. Soprattutto su niente.",
+        "Il 19 aprile 2026, sul ponte ferroviario della stazione di Seebach, Justine chiede a Nicolò di sposarla. Sì, siamo una coppia moderna. E sì, il ponte ferroviario di Seebach è una tappa romantica imperdibile del Canton Zurigo.",
+        "Ed eccoci qui! Il 10 luglio 2027, ci diremo «sì» per sempre, circondati da voi, i nostri amici e la nostra famiglia!"
       ]
     },
     ceremonie: {
       title: "La cerimonia",
       photos: ["sjbg.jpg"],
       intro: "La messa sarà celebrata nella chiesa di Saint-Jean-Baptiste de Grenelle, la parrocchia di origine di Justine, dove ha ricevuto tutti i suoi sacramenti.",
-      heure: { label: "Orario", value: "14h30" },
-      lieu: { label: "Luogo", value: "Chiesa Saint Jean-Baptiste de Grenelle - 14 Piazza Etienne Pernet, 75015 Paris (Métro linea 8 - Félix Faure)" }
+      heure: { label: "Orario", value: "14:30" },
+      acces: { label: "Come arrivare", value: "Metro linea 8 — Félix Faure" },
+      lieu: { label: "Luogo", value: "Chiesa Saint-Jean-Baptiste de Grenelle — 14 place Étienne Pernet, 75015 Parigi" }
     },
     reception: {
       title: "Il ricevimento",
       photos: ["leserables.jpg"],
       intro: "[DA COMPLETARE — qualche parola sul ricevimento.]",
       heure: { label: "Orario", value: "Dalle 18" },
-      lieu: { label: "Luogo", value: "Les Erables" },
+      lieu: { label: "Luogo", value: "Les Érables" },
       programme: { label: "Programma della serata", value: "[DA COMPLETARE]" }
     },
-    registry: {
+    paris: {
+      title: "Cosa fare a Parigi?",
+      intro: "Venite da lontano? Fermatevi qualche giorno! Ecco le nostre idee per godersi la città prima o dopo la festa.",
+      cats: { monuments: "Monumenti", musees: "Musei", balades: "Passeggiate", gourmand: "Golosità" },
+      tipsTitle: "Consigli pratici",
+      tips: [
+        "La metro è il modo più semplice per spostarsi: acquistate i biglietti sull'app Bonjour RATP o ricaricate un pass Navigo Easy.",
+        "A luglio può fare molto caldo: portate una bottiglia d'acqua e un ventaglio per la chiesa!",
+        "Per il Louvre, la Tour Eiffel o la Sainte-Chapelle, prenotate i biglietti online in anticipo.",
+        "La domenica molti negozi sono chiusi, ma mercati e musei sono aperti."
+      ]
+    },
+    rsvp: {
+      title: "RSVP",
+      intro: "Per aiutarci a organizzare tutto (e a ordinare abbastanza vino), diteci se venite tramite questo breve modulo.",
+      deadline: "Risposta gradita entro il [DA COMPLETARE]",
+      button: "Rispondi all'invito",
+      steps: ["Cliccate sul pulsante qui sopra", "Indicate chi viene con voi", "Segnalate eventuali allergie o diete"]
+    },
+    liste: {
       title: "Lista nozze",
-      intro: "Potete contribuire, in tutto o in parte, all'importo di uno degli articoli qui sotto.",
-      goal: "Obiettivo", raised: "raccolto", remaining: "mancante", complete: "Obiettivo raggiunto",
-      placeholder: "Importo", give: "Contribuisci", thanks: "Grazie per il vostro contributo!",
-      errTooMuch: "Questo importo supera la somma mancante.",
-      errInvalid: "Inserite un importo valido.", photo: "Foto"
+      message: "[DA COMPLETARE — il vostro messaggio. Ad esempio: «Se desiderate farci un regalo, un contributo al nostro viaggio di nozze ci farebbe molto piacere. Qui sotto trovate le nostre coordinate bancarie.»]",
+      thanks: "Grazie per la vostra generosità!"
     },
     footer: "Grazie di condividere questo giorno con noi."
   }
 };
 
 /* ============================================================
-   LISTE DE NOCES — ajoutez, modifiez ou supprimez des articles
-   ici. "image" pointe vers un fichier dans le dossier images/ ;
-   tant qu'il n'existe pas, un emplacement gris s'affiche.
+   QUE FAIRE À PARIS — ajoutez ou retirez des lieux ici.
+   cat : monuments | musees | balades | gourmand
    ============================================================ */
-var SITE_ITEMS = [
-  { id: "item-1", name: { fr: "[Nom de l'article 1]", it: "[Nome dell'articolo 1]" }, price: 100, raised: 0, image: "images/item-1.jpg" },
-  { id: "item-2", name: { fr: "[Nom de l'article 2]", it: "[Nome dell'articolo 2]" }, price: 200, raised: 0, image: "images/item-2.jpg" },
-  { id: "item-3", name: { fr: "[Nom de l'article 3]", it: "[Nome dell'articolo 3]" }, price: 150, raised: 0, image: "images/item-3.jpg" },
-  { id: "item-4", name: { fr: "[Nom de l'article 4]", it: "[Nome dell'articolo 4]" }, price: 300, raised: 0, image: "images/item-4.jpg" }
+var PARIS_PLACES = [
+  { cat: "balades", near: true, name: "Île aux Cygnes", map: "Allée des Cygnes, Paris",
+    fr: "À deux pas de l'église : une allée arborée au milieu de la Seine, jusqu'à la petite sœur de la statue de la Liberté.",
+    it: "A due passi dalla chiesa: un viale alberato in mezzo alla Senna, fino alla sorellina della Statua della Libertà." },
+  { cat: "monuments", near: true, name: "Tour Eiffel & Champ de Mars", map: "Tour Eiffel, Paris",
+    fr: "L'incontournable. Montez au sommet, ou pique-niquez sur le Champ de Mars au coucher du soleil.",
+    it: "Imperdibile. Salite in cima, o fate un picnic sul Champ de Mars al tramonto." },
+  { cat: "musees", name: "Musée d'Orsay", map: "Musée d'Orsay, Paris",
+    fr: "Les impressionnistes dans une ancienne gare. Ne manquez pas la vue à travers la grande horloge.",
+    it: "Gli impressionisti in un'antica stazione. Non perdetevi la vista attraverso il grande orologio." },
+  { cat: "musees", name: "Le Louvre & les Tuileries", map: "Musée du Louvre, Paris",
+    fr: "Le plus grand musée du monde, puis une promenade dans le jardin des Tuileries jusqu'à la Concorde.",
+    it: "Il museo più grande del mondo, poi una passeggiata nel giardino delle Tuileries fino a Concorde." },
+  { cat: "monuments", name: "Notre-Dame & Sainte-Chapelle", map: "Cathédrale Notre-Dame de Paris",
+    fr: "Notre-Dame restaurée, et à côté les vitraux éblouissants de la Sainte-Chapelle sur l'île de la Cité.",
+    it: "Notre-Dame restaurata e, accanto, le vetrate abbaglianti della Sainte-Chapelle sull'Île de la Cité." },
+  { cat: "balades", name: "Montmartre & Sacré-Cœur", map: "Sacré-Cœur, Paris",
+    fr: "Ruelles pavées, place du Tertre et la plus belle vue sur Paris depuis les marches du Sacré-Cœur.",
+    it: "Vicoli acciottolati, place du Tertre e la vista più bella su Parigi dalla scalinata del Sacré-Cœur." },
+  { cat: "balades", name: "Le Marais", map: "Place des Vosges, Paris",
+    fr: "La place des Vosges, des boutiques, des hôtels particuliers… et un falafel rue des Rosiers.",
+    it: "Place des Vosges, botteghe, palazzi storici… e un falafel in rue des Rosiers." },
+  { cat: "balades", name: "Jardin du Luxembourg", map: "Jardin du Luxembourg, Paris",
+    fr: "Une chaise verte au soleil, le bassin et ses petits voiliers : la pause parisienne par excellence.",
+    it: "Una sedia verde al sole, la vasca con le barchette: la pausa parigina per eccellenza." },
+  { cat: "monuments", near: true, name: "Croisière sur la Seine", map: "Bateaux Mouches, Paris",
+    fr: "Une heure sur l'eau pour voir défiler les monuments, idéalement en fin de journée.",
+    it: "Un'ora sull'acqua per vedere sfilare i monumenti, idealmente a fine giornata." },
+  { cat: "gourmand", name: "Crêpes à Montparnasse", map: "Rue du Montparnasse, Paris",
+    fr: "La rue du Montparnasse aligne les crêperies bretonnes : galette complète et cidre obligatoires.",
+    it: "Rue du Montparnasse è piena di crêperie bretoni: galette complète e sidro obbligatori." },
+  { cat: "gourmand", near: true, name: "Marché de Grenelle", map: "Marché Grenelle, Paris",
+    fr: "Sous le métro aérien, le mercredi et le dimanche matin : fromages, fruits et viennoiseries du quartier.",
+    it: "Sotto la metro sopraelevata, il mercoledì e la domenica mattina: formaggi, frutta e viennoiserie." }
 ];
 
 /* ============================================================
    À partir d'ici : uniquement le fonctionnement du site.
-   Rien à modifier en dessous de cette ligne.
    ============================================================ */
 (function(){
+  var TABS = ["accueil", "histoire", "ceremonie", "reception", "paris", "rsvp", "liste"];
+  var lang = "fr";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* One frame, several photos: fades between them and shows dots
-     when there is more than one image. Broken images fall back
-     to a quiet placeholder inside their own slide. */
-  function createCarousel(container, images, placeholderText, sizeClass){
+  function $(id){ return document.getElementById(id); }
+  function get(obj, path){ return path.split(".").reduce(function(o, k){ return o ? o[k] : undefined; }, obj); }
+  function mapsUrl(q){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
+
+  var toastTimer;
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 1800);
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.15 }) : null;
+  function observeReveals(root){
+    (root || document).querySelectorAll(".reveal:not(.in), .tl-item:not(.in)").forEach(function(el){
+      if (io) io.observe(el); else el.classList.add("in");
+    });
+  }
+
+  /* ---------- Carousel (swipe, arrows, autoplay) ---------- */
+  var carouselTimers = [];
+  function createCarousel(container, images, placeholderText){
     container.innerHTML = "";
-    container.className = "carousel-frame" + (sizeClass ? " " + sizeClass : "");
-
-    var list = (images && images.length) ? images : [];
+    container.className = "carousel-frame reveal";
     var slides = [];
-
-    list.forEach(function(src, i){
+    (images || []).forEach(function(src, i){
       var slide = document.createElement("div");
       slide.className = "slide" + (i === 0 ? " active" : "");
       var img = document.createElement("img");
-      img.src = src;
-      img.alt = "";
-      img.onerror = function(){
-        slide.classList.add("placeholder");
-        slide.textContent = placeholderText;
-      };
-      slide.appendChild(img);
-      container.appendChild(slide);
-      slides.push(slide);
+      img.src = src; img.alt = ""; img.loading = "lazy";
+      img.onerror = function(){ slide.classList.add("placeholder"); slide.textContent = placeholderText; };
+      slide.appendChild(img); container.appendChild(slide); slides.push(slide);
     });
+    if (slides.length < 2) return;
 
-    if (slides.length > 1){
-      var dots = document.createElement("div");
-      dots.className = "carousel-dots";
-      var current = 0;
-      var dotButtons = [];
+    var current = 0, dotButtons = [], paused = false;
+    var dots = document.createElement("div"); dots.className = "carousel-dots";
+    function goTo(i){
+      i = (i + slides.length) % slides.length;
+      slides[current].classList.remove("active"); dotButtons[current].setAttribute("aria-current", "false");
+      current = i;
+      slides[current].classList.add("active"); dotButtons[current].setAttribute("aria-current", "true");
+    }
+    slides.forEach(function(_, i){
+      var d = document.createElement("button"); d.type = "button";
+      d.setAttribute("aria-label", "Photo " + (i + 1)); d.setAttribute("aria-current", i === 0 ? "true" : "false");
+      d.addEventListener("click", function(){ goTo(i); });
+      dots.appendChild(d); dotButtons.push(d);
+    });
+    container.appendChild(dots);
+    ["prev", "next"].forEach(function(dir){
+      var b = document.createElement("button"); b.type = "button"; b.className = "carousel-arrow " + dir;
+      b.textContent = dir === "prev" ? "‹" : "›"; b.setAttribute("aria-label", dir);
+      b.addEventListener("click", function(){ goTo(current + (dir === "prev" ? -1 : 1)); });
+      container.appendChild(b);
+    });
+    var startX = null;
+    container.addEventListener("touchstart", function(e){ startX = e.touches[0].clientX; }, { passive: true });
+    container.addEventListener("touchend", function(e){
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+    container.addEventListener("mouseenter", function(){ paused = true; });
+    container.addEventListener("mouseleave", function(){ paused = false; });
+    if (!reduceMotion) carouselTimers.push(setInterval(function(){ if (!paused) goTo(current + 1); }, 5000));
+  }
 
-      function goTo(i){
-        slides[current].classList.remove("active");
-        dotButtons[current].setAttribute("aria-current", "false");
-        current = i;
-        slides[current].classList.add("active");
-        dotButtons[current].setAttribute("aria-current", "true");
+  /* ---------- Tabs with URL hash (#/paris, #/rsvp …) ---------- */
+  function hashTab(){ return location.hash.replace(/^#\/?/, "") || "accueil"; }
+  function showTab(name, scroll){
+    if (TABS.indexOf(name) < 0) name = "accueil";
+    document.querySelectorAll("nav [role='tab']").forEach(function(t){
+      var on = t.getAttribute("data-tab") === name;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      if (on){
+        var nav = t.parentNode;
+        nav.scrollTo({ left: t.offsetLeft - (nav.clientWidth - t.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
       }
+    });
+    document.querySelectorAll("main > section").forEach(function(s){ s.classList.toggle("active", s.id === name); });
+    document.body.setAttribute("data-tab", name);
+    var h = name === "accueil" ? location.pathname + location.search : "#/" + name;
+    if (location.hash.replace(/^#\/?/, "") !== (name === "accueil" ? "" : name)) history.replaceState(null, "", h);
+    if (scroll !== false) window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    observeReveals($(name));
+  }
 
-      slides.forEach(function(_, i){
-        var dot = document.createElement("button");
-        dot.type = "button";
-        dot.setAttribute("aria-label", "Photo " + (i + 1));
-        dot.setAttribute("aria-current", i === 0 ? "true" : "false");
-        dot.addEventListener("click", function(){ goTo(i); });
-        dots.appendChild(dot);
-        dotButtons.push(dot);
-      });
-      container.appendChild(dots);
 
-      setInterval(function(){ goTo((current + 1) % slides.length); }, 4500);
+  /* ---------- Calendar (.ics) ---------- */
+  function downloadIcs(){
+    var c = SITE_CONTENT[lang];
+    var start = new Date(SETTINGS.weddingDate);
+    var end = new Date(start.getTime() + 10 * 3600000);
+    function f(d){ return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
+    var ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Justine & Nicolo//Wedding//FR",
+      "BEGIN:VEVENT", "UID:justine-nicolo-20270710@wedding", "DTSTAMP:" + f(new Date()),
+      "DTSTART:" + f(start), "DTEND:" + f(end),
+      "SUMMARY:Justine & Nicolò — " + c.ceremonie.title,
+      "LOCATION:" + SETTINGS.ceremonieMap.replace(/,/g, "\\,"),
+      "END:VEVENT", "END:VCALENDAR"
+    ].join("\r\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = "justine-nicolo-2027.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  /* ---------- Paris ---------- */
+  var parisFilter = "all";
+  function renderParis(){
+    var c = SITE_CONTENT[lang];
+    var chips = $("paris-chips"); chips.innerHTML = "";
+    var cats = [["all", c.ui.all]].concat(Object.keys(c.paris.cats).map(function(k){ return [k, c.paris.cats[k]]; }));
+    cats.forEach(function(cat){
+      var b = document.createElement("button"); b.type = "button"; b.className = "chip";
+      b.textContent = cat[1]; b.setAttribute("aria-pressed", parisFilter === cat[0] ? "true" : "false");
+      b.addEventListener("click", function(){ parisFilter = cat[0]; renderParis(); });
+      chips.appendChild(b);
+    });
+    var grid = $("paris-grid"); grid.innerHTML = "";
+    PARIS_PLACES.forEach(function(p, idx){
+      if (parisFilter !== "all" && p.cat !== parisFilter) return;
+      var card = document.createElement("article"); card.className = "place reveal in";
+      card.innerHTML =
+        (p.near ? '<span class="near"></span>' : "") +
+        '<div class="p-icon" aria-hidden="true">' + String(idx + 1).padStart(2, "0") + "</div><h3></h3>" +
+        '<div class="p-meta"></div><p></p><a target="_blank" rel="noopener"></a>';
+      if (p.near) card.querySelector(".near").textContent = c.ui.near;
+      card.querySelector("h3").textContent = p.name;
+      card.querySelector(".p-meta").textContent = c.paris.cats[p.cat];
+      card.querySelector("p").textContent = p[lang];
+      var a = card.querySelector("a"); a.href = mapsUrl(p.map); a.textContent = "📍 " + c.ui.directions + " →";
+      grid.appendChild(card);
+    });
+    var tips = $("paris-tips"); tips.innerHTML = "";
+    c.paris.tips.forEach(function(t){ var li = document.createElement("li"); li.textContent = t; tips.appendChild(li); });
+  }
+
+  /* ---------- Bank details ---------- */
+  function copyText(text, btn){
+    var c = SITE_CONTENT[lang];
+    function ok(){
+      btn.textContent = c.ui.copied; btn.classList.add("done"); toast(c.ui.copied);
+      setTimeout(function(){ btn.textContent = c.ui.copy; btn.classList.remove("done"); }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+      ta.select(); try{ document.execCommand("copy"); ok(); } catch(e){} ta.remove();
     }
   }
-
-  var TAB_NAMES = ["histoire", "ceremonie", "reception", "liste"];
-  function setBodyBg(tabName){
-    TAB_NAMES.forEach(function(name){ document.body.classList.remove("bg-" + name); });
-    document.body.classList.add("bg-" + tabName);
-  }
-
-  function initTabs(){
-    var tabs = document.querySelectorAll("nav button[role='tab']");
-    var sections = document.querySelectorAll("main > section");
-    tabs.forEach(function(tab){
-      tab.addEventListener("click", function(){
-        tabs.forEach(function(t){ t.setAttribute("aria-selected", "false"); });
-        sections.forEach(function(s){ s.classList.remove("active"); });
-        tab.setAttribute("aria-selected", "true");
-        var tabName = tab.getAttribute("data-tab");
-        document.getElementById(tabName).classList.add("active");
-        setBodyBg(tabName);
+  function renderBank(){
+    var c = SITE_CONTENT[lang];
+    var root = $("bank-details"); root.innerHTML = "";
+    SETTINGS.bankAccounts.forEach(function(acc){
+      var t = document.createElement("div"); t.className = "bank-group-title"; t.textContent = acc.title[lang];
+      root.appendChild(t);
+      var box = document.createElement("div"); box.className = "bank";
+      acc.rows.forEach(function(r){
+        var row = document.createElement("div"); row.className = "bank-row";
+        row.innerHTML = '<div><span class="bl"></span><span class="bv"></span></div><button type="button" class="copy-btn"></button>';
+        row.querySelector(".bl").textContent = r.label;
+        row.querySelector(".bv").textContent = r.value;
+        var btn = row.querySelector("button"); btn.textContent = c.ui.copy;
+        btn.addEventListener("click", function(){ copyText(r.value.replace(/\s+/g, r.label === "IBAN" ? "" : " "), btn); });
+        box.appendChild(row);
       });
-    });
-    setBodyBg("histoire");
-  }
-
-  /* Contribution totals are stored as JSON inside the page itself
-     (see #registry-state). Whoever contributes updates that JSON and
-     re-publishes the page via the "artifact" capability, so the next
-     person to open the link sees the new totals baked in — no separate
-     database, no per-device storage. */
-  var registryStateEl = document.getElementById("registry-state");
-  function loadRegistryState(){
-    try{
-      var parsed = JSON.parse(registryStateEl.textContent || "{}");
-      return (parsed && typeof parsed === "object") ? parsed : {};
-    } catch(e){ return {}; }
-  }
-  function saveRegistryStateToDom(state){
-    registryStateEl.textContent = JSON.stringify(state);
-  }
-  var registryState = loadRegistryState();
-  SITE_ITEMS.forEach(function(it){
-    if (typeof registryState[it.id] === "number") it.raised = registryState[it.id];
-  });
-
-  /* Resolves to the "artifact" capability namespace, or null if this
-     view doesn't have it (capability not declared/granted, or the page
-     is open somewhere other than a published Claude artifact). */
-  var artifactCapPromise = (window.claude && typeof window.claude.use === "function")
-    ? window.claude.use("artifact").catch(function(){ return null; })
-    : Promise.resolve(null);
-
-  var CHF = new Intl.NumberFormat("fr-CH", { maximumFractionDigits: 0 });
-
-  function renderRegistry(lang){
-    var s = SITE_CONTENT[lang].registry;
-    var grid = document.getElementById("registry-grid");
-    grid.innerHTML = "";
-
-    SITE_ITEMS.forEach(function(it){
-      var remaining = Math.max(0, it.price - it.raised);
-      var pct = Math.min(100, Math.round((it.raised / it.price) * 100));
-      var isComplete = remaining <= 0;
-
-      var card = document.createElement("div");
-      card.className = "item-card" + (isComplete ? " complete" : "");
-
-      var photoDiv = document.createElement("div");
-      var titleEl = document.createElement("h3");
-      titleEl.textContent = it.name[lang];
-
-      var priceLine = document.createElement("div");
-      priceLine.className = "item-price-line";
-      priceLine.textContent = s.goal + " : CHF " + CHF.format(it.price);
-
-      var track = document.createElement("div");
-      track.className = "progress-track";
-      var fill = document.createElement("div");
-      fill.className = "progress-fill";
-      fill.style.width = pct + "%";
-      track.appendChild(fill);
-
-      var status = document.createElement("div");
-      status.className = "item-status";
-      status.innerHTML = isComplete
-        ? "<strong>" + s.complete + "</strong>"
-        : "<strong>CHF " + CHF.format(it.raised) + "</strong> " + s.raised + " — CHF " + CHF.format(remaining) + " " + s.remaining;
-
-      var contribute = document.createElement("div");
-      contribute.className = "contribute";
-      var input = document.createElement("input");
-      input.type = "number"; input.min = "1"; input.step = "1";
-      input.placeholder = s.placeholder; input.setAttribute("aria-label", s.placeholder);
-      var button = document.createElement("button");
-      button.type = "button"; button.textContent = s.give;
-      contribute.appendChild(input); contribute.appendChild(button);
-
-      var errorEl = document.createElement("div");
-      errorEl.className = "error-msg";
-      var thanksEl = document.createElement("div");
-      thanksEl.className = "thankyou"; thanksEl.textContent = s.thanks;
-
-      card.appendChild(photoDiv); card.appendChild(titleEl); card.appendChild(priceLine);
-      card.appendChild(track); card.appendChild(status); card.appendChild(contribute);
-      card.appendChild(errorEl); card.appendChild(thanksEl);
-      grid.appendChild(card);
-
-      createCarousel(photoDiv, [it.image], s.photo, "square");
-
-      function submit(){
-        var sNow = SITE_CONTENT[document.documentElement.lang].registry;
-        var val = parseFloat(input.value);
-        if (!val || val <= 0 || isNaN(val)){
-          errorEl.textContent = sNow.errInvalid; errorEl.classList.add("show"); return;
-        }
-        var remainingNow = it.price - it.raised;
-        if (val > remainingNow + 0.0001){
-          errorEl.textContent = sNow.errTooMuch; errorEl.classList.add("show"); return;
-        }
-        errorEl.classList.remove("show");
-        it.raised = Math.min(it.price, it.raised + val);
-        registryState[it.id] = it.raised;
-        saveRegistryStateToDom(registryState);
-        renderRegistry(document.documentElement.lang);
-
-        button.disabled = true;
-        artifactCapPromise.then(function(cap){
-          if (!cap || typeof cap.publish !== "function") return;
-          var html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-          return cap.publish(html);
-        }).catch(function(){
-          /* Publish failed or wasn't available (e.g. a read-only viewer, or
-             a transient error) — the contribution still shows on this
-             device; it just didn't get saved for everyone. */
-        }).then(function(){
-          button.disabled = false;
-        });
-      }
-      button.addEventListener("click", submit);
-      input.addEventListener("keydown", function(e){ if (e.key === "Enter") submit(); });
+      root.appendChild(box);
     });
   }
 
-  var LANG_KEY = "wedding-lang";
-  function applyLang(lang){
+  /* ---------- Language ---------- */
+  function applyLang(newLang){
+    lang = newLang;
     var c = SITE_CONTENT[lang];
     document.documentElement.lang = lang;
 
-    document.getElementById("couple-names").textContent = c.coupleNames;
-    document.getElementById("date-line").textContent = c.dateLine;
-    document.querySelectorAll("nav button[data-nav]").forEach(function(btn){
-      btn.textContent = c.nav[btn.getAttribute("data-nav")];
+    document.querySelectorAll("[data-t]").forEach(function(el){
+      var v = get(c, el.getAttribute("data-t")); if (typeof v === "string") el.textContent = v;
+    });
+    document.querySelectorAll("nav [data-tab]").forEach(function(b){ b.textContent = c.nav[b.getAttribute("data-tab")]; });
+    $("hero-date").textContent = c.heroDate;
+    $("hero-kicker").textContent = c.kicker;
+    var tk = c.ticker + "     ✶     "; $("ticker-text").textContent = tk + tk + tk;
+
+    // Welcome GIF
+    var gf = $("gif-frame"); gf.innerHTML = "";
+    var img = document.createElement("img"); img.src = SETTINGS.welcomeGif; img.alt = "Justine & Nicolò";
+    img.onerror = function(){
+      gf.innerHTML = '<div class="ph"><span>GIF</span><em></em></div>';
+      gf.querySelector("em").textContent = c.gifPlaceholder;
+    };
+    gf.appendChild(img);
+
+    // Quick links on the welcome page
+    var ql = $("quick-links"); ql.innerHTML = "";
+    [["ceremonie", "01", "--c-ceremonie"], ["reception", "02", "--c-reception"], ["paris", "03", "--c-paris"], ["rsvp", "04", "--c-rsvp"]]
+      .forEach(function(q){
+        var b = document.createElement("button"); b.type = "button"; b.className = "quick-card reveal";
+        b.style.setProperty("--qc", "var(" + q[2] + ")");
+        b.innerHTML = '<span class="qi">' + q[1] + '</span><span class="qt"></span><span class="qs"></span>';
+        b.querySelector(".qt").textContent = c.nav[q[0]];
+        b.querySelector(".qs").textContent = c.quick[q[0]];
+        b.addEventListener("click", function(){ showTab(q[0]); });
+        ql.appendChild(b);
+      });
+
+    // Story timeline
+    var ht = $("histoire-text"); ht.innerHTML = "";
+    c.histoire.paragraphs.forEach(function(p, i){
+      var item = document.createElement("div"); item.className = "tl-item reveal";
+      var d = document.createElement("div");
+      d.innerHTML = '<div class="tl-num">' + String(i + 1).padStart(2, "0") + '</div><span class="tl-date"></span>';
+      d.querySelector(".tl-date").textContent = c.histoire.dates[i] || "";
+      var para = document.createElement("p"); para.textContent = p;
+      item.appendChild(d); item.appendChild(para); ht.appendChild(item);
     });
 
-    document.getElementById("histoire-title").textContent = c.histoire.title;
-    var histoireText = document.getElementById("histoire-text");
-    histoireText.innerHTML = "";
-    c.histoire.paragraphs.forEach(function(p){
-      var el = document.createElement("p"); el.textContent = p; histoireText.appendChild(el);
+    carouselTimers.forEach(clearInterval); carouselTimers = [];
+    createCarousel($("histoire-photo"), c.histoire.photos, c.ui.photo);
+    createCarousel($("ceremonie-photo"), c.ceremonie.photos, c.ui.photo);
+    createCarousel($("reception-photo"), c.reception.photos, c.ui.photo);
+
+    renderParis();
+    renderBank();
+
+    $("rsvp-link").href = SETTINGS.rsvpUrl;
+    var steps = $("rsvp-steps"); steps.innerHTML = "";
+    c.rsvp.steps.forEach(function(s, i){
+      var d = document.createElement("div"); d.className = "rsvp-step";
+      d.innerHTML = "<b>" + (i + 1) + "</b><span></span>"; d.querySelector("span").textContent = s;
+      steps.appendChild(d);
     });
-    createCarousel(document.getElementById("histoire-photo"), c.histoire.photos, c.registry.photo, "wide");
 
-    document.getElementById("ceremonie-title").textContent = c.ceremonie.title;
-    document.getElementById("ceremonie-intro").textContent = c.ceremonie.intro;
-    document.getElementById("ceremonie-heure-label").textContent = c.ceremonie.heure.label;
-    document.getElementById("ceremonie-heure-value").textContent = c.ceremonie.heure.value;
-    document.getElementById("ceremonie-lieu-label").textContent = c.ceremonie.lieu.label;
-    document.getElementById("ceremonie-lieu-value").textContent = c.ceremonie.lieu.value;
-    createCarousel(document.getElementById("ceremonie-photo"), c.ceremonie.photos, c.registry.photo, "wide");
-
-    document.getElementById("reception-title").textContent = c.reception.title;
-    document.getElementById("reception-intro").textContent = c.reception.intro;
-    document.getElementById("reception-heure-label").textContent = c.reception.heure.label;
-    document.getElementById("reception-heure-value").textContent = c.reception.heure.value;
-    document.getElementById("reception-lieu-label").textContent = c.reception.lieu.label;
-    document.getElementById("reception-lieu-value").textContent = c.reception.lieu.value;
-    document.getElementById("reception-programme-label").textContent = c.reception.programme.label;
-    document.getElementById("reception-programme-value").textContent = c.reception.programme.value;
-    createCarousel(document.getElementById("reception-photo"), c.reception.photos, c.registry.photo, "wide");
-
-    document.getElementById("registry-title").textContent = c.registry.title;
-    document.getElementById("registry-intro").textContent = c.registry.intro;
-    document.getElementById("site-footer").textContent = c.footer;
-
-    document.querySelectorAll(".lang-switch button").forEach(function(btn){
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
+    document.querySelectorAll("[data-lang]").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
     });
-    try { localStorage.setItem(LANG_KEY, lang); } catch(e){}
-
-    renderRegistry(lang);
+    try{ localStorage.setItem("wedding-lang", lang); } catch(e){}
+    observeReveals(document.querySelector("main > section.active"));
   }
 
-  document.addEventListener("DOMContentLoaded", function(){
-    initTabs();
-    document.querySelectorAll(".lang-switch button").forEach(function(btn){
-      btn.addEventListener("click", function(){ applyLang(btn.getAttribute("data-lang")); });
-    });
-    var savedLang = null;
-    try { savedLang = localStorage.getItem(LANG_KEY); } catch(e){}
-    applyLang(savedLang === "it" ? "it" : "fr");
-  });
 
+  /* ---------- Init ---------- */
+  document.addEventListener("DOMContentLoaded", function(){
+
+    document.querySelectorAll("nav [role='tab']").forEach(function(t){
+      t.addEventListener("click", function(){ showTab(t.getAttribute("data-tab")); });
+    });
+    document.querySelectorAll("[data-goto]").forEach(function(b){
+      b.addEventListener("click", function(){ showTab(b.getAttribute("data-goto")); });
+    });
+    document.querySelectorAll("[data-lang]").forEach(function(b){
+      b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); });
+    });
+    window.addEventListener("hashchange", function(){ showTab(hashTab()); });
+
+    if (SETTINGS.ceremonieMap) $("ceremonie-map").href = mapsUrl(SETTINGS.ceremonieMap);
+    else $("ceremonie-map").style.display = "none";
+    if (SETTINGS.receptionMap) $("reception-map").href = mapsUrl(SETTINGS.receptionMap);
+    else $("reception-map-row").style.display = "none";
+    $("add-cal").addEventListener("click", downloadIcs);
+
+    var toTop = $("to-top");
+    window.addEventListener("scroll", function(){ toTop.classList.toggle("show", window.scrollY > 500); }, { passive: true });
+    toTop.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); });
+
+    var savedLang = null; try{ savedLang = localStorage.getItem("wedding-lang"); } catch(e){}
+    if (!savedLang && (navigator.language || "").toLowerCase().indexOf("it") === 0) savedLang = "it";
+    applyLang(savedLang === "it" ? "it" : "fr");
+
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    showTab(hashTab(), false);
+    window.scrollTo(0, 0);
+  });
 })();
 </script>
 </body>
