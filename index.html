@@ -27,7 +27,7 @@ body{
   background: var(--bg-histoire);
   color: var(--text);
   font-family: "Times New Roman", Times, serif;
-  font-size: 1.05rem;
+  font-size: clamp(1.05rem, 0.85rem + 0.45vw, 1.35rem);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.5s ease;
@@ -38,13 +38,14 @@ body.bg-reception{ background: var(--bg-reception); }
 body.bg-liste{ background: var(--bg-liste); }
 body.bg-rsvp{ background: var(--bg-rsvp); }
 
-.wrap{ max-width: 720px; margin: 0 auto; padding: 0 24px 60px; }
+/* la largeur suit la fenêtre : texte et photos s'élargissent ensemble */
+.wrap{ width: 100%; max-width: 1600px; margin: 0 auto; padding: 0 clamp(24px, 8vw, 160px) 60px; }
 
 /* ---------- En-tête ---------- */
 header{ padding: 40px 0 0; }
 .top-row{ display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.names{ font-size: 1.9rem; line-height: 1.2; letter-spacing: 0.02em; margin: 0; }
-.date-place{ margin: 4px 0 0; font-size: 1.05rem; line-height: 1.4; }
+.names{ font-size: 1.8em; line-height: 1.2; letter-spacing: 0.02em; margin: 0; }
+.date-place{ margin: 4px 0 0; font-size: 1em; line-height: 1.4; }
 .lang-switch{ display: flex; gap: 8px; flex-shrink: 0; align-items: center; }
 .lang-switch button{
   border: 1px solid transparent; background: none; cursor: pointer; line-height: 0;
@@ -58,7 +59,7 @@ header{ padding: 40px 0 0; }
 nav{ display: flex; gap: 8px; margin-top: var(--gap); overflow-x: auto; scrollbar-width: none; }
 nav::-webkit-scrollbar{ display: none; }
 nav button{
-  background: none; border: 1px solid transparent; font-family: inherit; font-size: 1.02rem;
+  background: none; border: 1px solid transparent; font-family: inherit; font-size: 1em;
   color: var(--text); cursor: pointer; padding: 5px 15px; white-space: nowrap; border-radius: 999px;
   transition: border-color 0.2s ease;
 }
@@ -72,8 +73,9 @@ main{ padding-top: var(--gap); }
 section{ display: none; }
 section.active{ display: block; animation: fadeIn 0.4s ease both; }
 @keyframes fadeIn{ from{ opacity: 0; } to{ opacity: 1; } }
-section h2{ font-size: 1.5rem; font-weight: normal; line-height: 1.2; margin: 0 0 20px; color: var(--text); }
-section p{ margin: 0 0 16px; }
+section h2{ font-size: 1.45em; font-weight: normal; line-height: 1.2; margin: 0 0 20px; color: var(--text); }
+section p{ margin: 0 0 16px; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.info p{ text-align: left; }
 
 /* ---------- Photos ---------- */
 .carousel-frame{
@@ -98,7 +100,7 @@ section p{ margin: 0 0 16px; }
 /* ---------- Boutons (RSVP) ---------- */
 .btn{
   display: inline-block; margin-top: 6px; padding: 7px 20px; border: 1px solid var(--line); border-radius: 999px;
-  color: var(--text); text-decoration: none; font-size: 1.05rem; transition: background-color 0.2s ease;
+  color: var(--text); text-decoration: none; font-size: 1em; transition: background-color 0.2s ease;
 }
 .btn:hover{ background: rgba(255,255,255,0.45); font-style: italic; }
 
