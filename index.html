@@ -95,6 +95,37 @@ section p{ margin: 0 0 16px; text-align: justify; hyphens: auto; -webkit-hyphens
 .info .bank-title:first-child{ margin-top: 0; }
 .info .maps{ display: inline-block; margin-top: 6px; color: var(--text); }
 
+
+/* ---------- Liste de noces : cartes des objets ---------- */
+.registry{ display: grid; grid-template-columns: 1fr; gap: 22px; margin: 8px 0 34px; }
+@media (min-width: 700px){ .registry{ grid-template-columns: 1fr 1fr; } }
+.gift{ border: 1px solid var(--line); padding: 18px 20px 20px; display: flex; flex-direction: column; }
+.gift .g-img{ width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; margin-bottom: 14px; }
+.gift h3{ font-size: 1.2em; font-weight: normal; margin: 0 0 4px; line-height: 1.25; }
+.gift .g-desc{ margin: 0 0 12px; text-align: left; }
+.gift .g-goal{ margin: 0 0 8px; }
+.gift .g-bar{ height: 8px; border: 1px solid var(--line); margin-bottom: 8px; }
+.gift .g-fill{ height: 100%; width: 0; background: var(--text); transition: width 0.6s ease; }
+.gift .g-status{ margin: 0 0 14px; text-align: left; }
+.gift .g-form{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.gift input{
+  font-family: inherit; font-size: 1em; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
+  background: transparent; color: var(--text); min-width: 0;
+}
+.gift input::placeholder{ color: rgba(0,0,0,0.55); }
+.gift .g-amount{ flex: 0 1 150px; }
+.gift .g-name{ flex: 1 1 160px; }
+.gift button{
+  font-family: inherit; font-size: 1em; padding: 6px 18px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--text); color: #fff; cursor: pointer;
+}
+.gift button:hover{ font-style: italic; }
+.gift button:disabled{ opacity: 0.5; cursor: wait; }
+.gift .g-msg{ margin: 10px 0 0; text-align: left; font-style: italic; }
+.gift .g-msg.err{ font-style: normal; text-decoration: underline; }
+.gift.done .g-form{ display: none; }
+.registry-note{ font-style: italic; text-align: left; }
+
 /* ---------- Boutons (RSVP) ---------- */
 .btn{
   display: inline-block; margin-top: 6px; padding: 7px 20px; border: 1px solid var(--line); border-radius: 999px;
@@ -162,6 +193,8 @@ footer p{ margin: 0; }
     <section id="liste">
       <h2 data-t="liste.title"></h2>
       <div id="liste-text"></div>
+      <div class="registry" id="registry"></div>
+      <p class="registry-note" id="registry-note"></p>
       <div class="info" id="bank-details"></div>
     </section>
 
@@ -190,6 +223,43 @@ var SETTINGS = {
   // Google Maps). Laissez "" pour masquer le lien.
   ceremonieMaps: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Église Saint-Jean-Baptiste de Grenelle, 14 Place Étienne Pernet, 75015 Paris"),
   receptionMaps: "https://maps.app.goo.gl/U4JDks95wahi8Jmv8",
+
+  // ---------- LISTE DE NOCES : objets ----------
+  registryApi: "https://script.google.com/macros/s/AKfycbyGByOcjIHkxWRQL6aCI2TFr-68LuFJswJzlCZTlw36B-eb9e8L2WcFoHDZtU6Z1xEy/exec",
+
+  // Un bloc par objet. 
+  registry: [
+    {
+      id: "lit",
+      name: { fr: "Un lit king size de 5 mètres", it: "Un letto king size di 5 metri" },
+      desc: { fr: "Pour que Justine dorme en diagonale sans scrupule.", it: "Perché Justine possa dormire in diagonale senza sensi di colpa." },
+      goal: 800, currency: "EUR", image: ""
+    },
+    {
+      id: "table-chaises",
+      name: { fr: "Une table et des chaises", it: "Un tavolo e delle sedie" },
+      desc: { fr: "", it: "" },
+      goal: 500, currency: "EUR", image: ""
+    },
+    {
+      id: "bouilloire",
+      name: { fr: "Une bouilloire", it: "Un bollitore" },
+      desc: { fr: "On peut faire beaucoup de choses avec une bouilloire.", it: "Con un bollitore si possono fare un sacco di cose." },
+      goal: 40, currency: "EUR", image: ""
+    },
+    {
+      id: "imprimante",
+      name: { fr: "L'imprimante arc-en-ciel", it: "La stampante arcobaleno" },
+      desc: { fr: "Le rêve de Nicolò.", it: "Il sogno di Nicolò." },
+      goal: 600, currency: "CHF", image: ""
+    },
+    {
+      id: "cheddar",
+      name: { fr: "Voyage de noces à Cheddar (UK)", it: "Viaggio di nozze a Cheddar (UK)" },
+      desc: { fr: "Pour nos aventures fromagères.", it: "Per le nostre avventure casearie." },
+      goal: 1500, currency: "EUR", image: ""
+    }
+  ],
 
   // Coordonnées bancaires (liste de noces) : un compte en CHF, un en EUR
   bank: [
@@ -221,6 +291,15 @@ var SITE_CONTENT = {
     dateLine: "10 juillet 2027 — Paris",
     nav: { histoire: "Notre histoire", ceremonie: "La cérémonie", reception: "La réception", liste: "La liste de noces", rsvp: "RSVP" },
     ui: { heure: "Heure :", lieu: "Lieu :", programme: "Programme de la soirée :", sep: " : ", maps: "Voir sur Google Maps", photo: "Photo" },
+    gifts: {
+      goal: "Objectif :", promised: "promis", remaining: "restants", complete: "Objectif atteint, merci !",
+      amount: "Montant", name: "Votre nom (facultatif)", give: "Je participe",
+      thanks: "Merci ! N'oubliez pas de faire le virement sur l'un des comptes ci-dessous.",
+      errAmount: "Merci d'indiquer un montant valide.", errTooMuch: "C'est plus que ce qu'il reste : ",
+      errNetwork: "Oups, la contribution n'a pas pu être enregistrée. Réessayez dans un instant.",
+      note: "Les montants indiqués sont des promesses : le site n'encaisse rien. Le virement se fait ensuite sur l'un des comptes ci-dessous.",
+      demo: "Mode démo : les contributions ne sont enregistrées que sur cet appareil."
+    },
     histoire: {
       title: "Notre histoire",
       photos: ["jus_nic_1.JPG", "PHOTO-2026-12-08-21-15-51.jpg","jus_nic_2.JPG","20260405_150323.jpg","jus_nic_3.JPG","20261114_190056.jpg","jus_nic_4.jpg","jus_nic_5.jpeg","jus_nic_6.JPG","jus_nic_7.JPG","PHOTO-2026-12-08-21-16-36.jpg","jus_nic_8.JPG","jus_nic_9.JPG","jus_nic_10.JPG"],
@@ -253,7 +332,7 @@ var SITE_CONTENT = {
     </ul>
     <p><strong>Si vous venez en voiture :</strong></p>
     <ul>
-      <li>Juste devant les Érables : parking gratuit et places disponibles après 19h30.</li>
+      <li>Juste devant les Érables : parking gratuit, avec des places disponibles après 19h30.</li>
       <li>Dans les rues autour : vous trouverez aussi des places pour vous garer.</li>
     </ul>
   `,
@@ -279,6 +358,15 @@ liste: {
     dateLine: "10 luglio 2027 — Parigi",
     nav: { histoire: "La nostra storia", ceremonie: "La cerimonia", reception: "Il ricevimento", liste: "Lista nozze", rsvp: "RSVP" },
     ui: { heure: "Orario:", lieu: "Luogo:", programme: "Programma della serata:", sep: ": ", maps: "Vedi su Google Maps", photo: "Foto" },
+    gifts: {
+      goal: "Obiettivo:", promised: "promessi", remaining: "mancanti", complete: "Obiettivo raggiunto, grazie!",
+      amount: "Importo", name: "Il vostro nome (facoltativo)", give: "Partecipo",
+      thanks: "Grazie! Non dimenticate di fare il bonifico su uno dei conti qui sotto.",
+      errAmount: "Inserite un importo valido.", errTooMuch: "È più di quanto manca: ",
+      errNetwork: "Ops, il contributo non è stato registrato. Riprovate tra un attimo.",
+      note: "Gli importi indicati sono promesse: il sito non incassa nulla. Il bonifico si fa poi su uno dei conti qui sotto.",
+      demo: "Modalità demo: i contributi sono salvati solo su questo dispositivo."
+    },
     histoire: {
       title: "La nostra storia",
      photos: ["jus_nic_1.JPG", "PHOTO-2026-12-08-21-15-51.jpg","jus_nic_2.JPG","20260405_150323.jpg","jus_nic_3.JPG","20261114_190056.jpg","jus_nic_4.jpg","jus_nic_5.jpeg","jus_nic_6.JPG","jus_nic_7.JPG","PHOTO-2026-12-08-21-16-36.jpg","jus_nic_8.JPG","jus_nic_9.JPG","jus_nic_10.JPG"],
@@ -311,7 +399,7 @@ liste: {
     </ul>
     <p><strong>Se venite in macchina:</strong></p>
     <ul>
-      <li>Proprio davanti agli Érables: parcheggio gratuito dopo le 19:30.</li>
+      <li>Proprio davanti agli Érables: parcheggio gratuito, con posti disponibili dopo le 19:30.</li>
       <li>Nelle strade circostanti: troverete anche altri posti dove parcheggiare.</li>
     </ul>
   `,
@@ -362,6 +450,98 @@ liste: {
     timers.push(setInterval(function(){ goTo((current + 1) % slides.length); }, 4500));
   }
 
+
+  /* ---------- Liste de noces : totaux partagés via Google Sheets ---------- */
+  var regTotals = {};      // { id: montant promis }
+  var regThanked = {};     // objets pour lesquels on vient de contribuer
+  var curLang = "fr";
+  var DEMO_KEY = "wedding-registry-demo";
+
+  function money(n, cur){
+    return new Intl.NumberFormat(curLang === "it" ? "it-IT" : "fr-FR",
+      { style: "currency", currency: cur || "EUR", maximumFractionDigits: 0 }).format(n);
+  }
+  function demoLoad(){ try { return JSON.parse(localStorage.getItem(DEMO_KEY) || "{}"); } catch(e){ return {}; } }
+  function demoSave(t){ try { localStorage.setItem(DEMO_KEY, JSON.stringify(t)); } catch(e){} }
+
+  function loadTotals(){
+    if (!SETTINGS.registryApi){ regTotals = demoLoad(); renderRegistry(); return; }
+    fetch(SETTINGS.registryApi + "?t=" + Date.now())
+      .then(function(r){ return r.json(); })
+      .then(function(d){ if (d && d.totals){ regTotals = d.totals; renderRegistry(); } })
+      .catch(function(){ /* on garde l'affichage actuel */ });
+  }
+
+  function sendContribution(id, amount, name){
+    if (!SETTINGS.registryApi){
+      var t = demoLoad(); t[id] = (t[id] || 0) + amount; demoSave(t);
+      return Promise.resolve(t);
+    }
+    return fetch(SETTINGS.registryApi, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ id: id, amount: amount, name: name })
+    }).then(function(r){ return r.json(); })
+      .then(function(d){ if (!d || !d.ok) throw new Error("refused"); return d.totals; });
+  }
+
+  function renderRegistry(){
+    var g = SITE_CONTENT[curLang].gifts;
+    var root = document.getElementById("registry");
+    root.innerHTML = "";
+    SETTINGS.registry.forEach(function(it){
+      var given = Number(regTotals[it.id]) || 0;
+      var remaining = Math.max(0, it.goal - given);
+      var pct = Math.min(100, Math.round(given / it.goal * 100));
+      var card = document.createElement("div");
+      card.className = "gift" + (remaining <= 0 ? " done" : "");
+
+      if (it.image){
+        var img = document.createElement("img"); img.className = "g-img"; img.src = it.image; img.alt = "";
+        img.onerror = function(){ img.remove(); };
+        card.appendChild(img);
+      }
+      var h = document.createElement("h3"); h.textContent = it.name[curLang]; card.appendChild(h);
+      var desc = it.desc && it.desc[curLang];
+      if (desc){ var d = document.createElement("p"); d.className = "g-desc"; d.textContent = desc; card.appendChild(d); }
+      var goal = document.createElement("p"); goal.className = "g-goal"; goal.textContent = g.goal + " " + money(it.goal, it.currency); card.appendChild(goal);
+      var bar = document.createElement("div"); bar.className = "g-bar";
+      var fill = document.createElement("div"); fill.className = "g-fill"; bar.appendChild(fill); card.appendChild(bar);
+      requestAnimationFrame(function(){ fill.style.width = pct + "%"; });
+      var st = document.createElement("p"); st.className = "g-status";
+      st.textContent = remaining <= 0 ? g.complete
+        : money(given, it.currency) + " " + g.promised + " — " + money(remaining, it.currency) + " " + g.remaining;
+      card.appendChild(st);
+
+      var form = document.createElement("form"); form.className = "g-form";
+      var amt = document.createElement("input"); amt.className = "g-amount"; amt.type = "number"; amt.min = "1"; amt.step = "1";
+      amt.inputMode = "numeric"; amt.placeholder = g.amount + " " + (it.currency === "EUR" ? "€" : it.currency); amt.setAttribute("aria-label", g.amount);
+      var nm = document.createElement("input"); nm.className = "g-name"; nm.type = "text"; nm.maxLength = 80;
+      nm.placeholder = g.name; nm.setAttribute("aria-label", g.name);
+      var btn = document.createElement("button"); btn.type = "submit"; btn.textContent = g.give;
+      form.appendChild(amt); form.appendChild(nm); form.appendChild(btn); card.appendChild(form);
+
+      var msg = document.createElement("p"); msg.className = "g-msg";
+      if (regThanked[it.id]){ msg.textContent = g.thanks; card.appendChild(msg); }
+
+      form.addEventListener("submit", function(e){
+        e.preventDefault();
+        var v = Math.round(Number(amt.value));
+        function err(t){ msg.className = "g-msg err"; msg.textContent = t; if (!msg.parentNode) card.appendChild(msg); }
+        if (!v || v <= 0) return err(g.errAmount);
+        if (v > remaining) return err(g.errTooMuch + money(remaining, it.currency));
+        btn.disabled = true;
+        sendContribution(it.id, v, nm.value.trim()).then(function(t){
+          regTotals = t; regThanked[it.id] = true; renderRegistry();
+        }).catch(function(){
+          btn.disabled = false; err(g.errNetwork);
+        });
+      });
+      root.appendChild(card);
+    });
+    document.getElementById("registry-note").textContent = g.note + (SETTINGS.registryApi ? "" : " " + g.demo);
+  }
+
   function showTab(name){
     if (TABS.indexOf(name) < 0) name = "histoire";
     document.querySelectorAll("nav button[role='tab']").forEach(function(t){
@@ -391,6 +571,9 @@ liste: {
     createCarousel(document.getElementById("histoire-photo"), c.histoire.photos, c.ui.photo);
     createCarousel(document.getElementById("ceremonie-photo"), c.ceremonie.photos, c.ui.photo);
     createCarousel(document.getElementById("reception-photo"), c.reception.photos, c.ui.photo);
+
+    curLang = lang;
+    renderRegistry();
 
     var lt = document.getElementById("liste-text"); lt.innerHTML = "";
     [].concat(c.liste.message).forEach(function(t){ var el = document.createElement("p"); el.textContent = t; lt.appendChild(el); });
@@ -426,6 +609,9 @@ liste: {
     var saved = null; try { saved = localStorage.getItem("wedding-lang"); } catch(e){}
     applyLang(saved === "it" ? "it" : "fr");
     showTab("histoire");
+    loadTotals();
+    // rafraîchit les totaux quand on ouvre la liste de noces
+    document.querySelector('nav [data-tab="liste"]').addEventListener("click", loadTotals);
   });
 })();
 </script>
