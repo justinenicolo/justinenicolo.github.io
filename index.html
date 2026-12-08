@@ -91,6 +91,8 @@ section p{ margin: 0 0 16px; text-align: justify; hyphens: auto; -webkit-hyphens
 
 /* ---------- Infos (cérémonie / réception) ---------- */
 .info p{ margin: 0 0 8px; }
+.info .bank-title{ font-style: italic; margin-top: 20px; }
+.info .bank-title:first-child{ margin-top: 0; }
 .info .maps{ display: inline-block; margin-top: 6px; color: var(--text); }
 
 /* ---------- Boutons (RSVP) ---------- */
@@ -182,18 +184,31 @@ footer p{ margin: 0; }
    ============================================================ */
 var SETTINGS = {
   // Lien du Google Form pour le RSVP
-  rsvpUrl: "https://forms.gle/VOTRE-LIEN-ICI",
+  rsvpUrl: "https://forms.gle/5ivFVQHdvWgALXqh8",
 
   // Liens Google Maps. Collez le lien exact (bouton « Partager » dans
   // Google Maps). Laissez "" pour masquer le lien.
   ceremonieMaps: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Église Saint-Jean-Baptiste de Grenelle, 14 Place Étienne Pernet, 75015 Paris"),
   receptionMaps: "https://maps.app.goo.gl/U4JDks95wahi8Jmv8",
 
-  // Coordonnées bancaires (liste de noces)
+  // Coordonnées bancaires (liste de noces) : un compte en CHF, un en EUR
   bank: [
-    { label: { fr: "Titulaire", it: "Intestatario" }, value: "[À COMPLÉTER]" },
-    { label: { fr: "IBAN", it: "IBAN" }, value: "[À COMPLÉTER]" },
-    { label: { fr: "BIC / SWIFT", it: "BIC / SWIFT" }, value: "[À COMPLÉTER]" }
+    {
+      title: { fr: "Compte en francs suisses (CHF)", it: "Conto in franchi svizzeri (CHF)" },
+      rows: [
+        { label: { fr: "Titulaire", it: "Intestatario" }, value: "[À COMPLÉTER]" },
+        { label: { fr: "IBAN", it: "IBAN" }, value: "[À COMPLÉTER]" },
+        { label: { fr: "BIC / SWIFT", it: "BIC / SWIFT" }, value: "[À COMPLÉTER]" }
+      ]
+    },
+    {
+      title: { fr: "Compte en euros (EUR)", it: "Conto in euro (EUR)" },
+      rows: [
+        { label: { fr: "Titulaire", it: "Intestatario" }, value: "[À COMPLÉTER]" },
+        { label: { fr: "IBAN", it: "IBAN" }, value: "[À COMPLÉTER]" },
+        { label: { fr: "BIC / SWIFT", it: "BIC / SWIFT" }, value: "[À COMPLÉTER]" }
+      ]
+    }
   ]
 };
 
@@ -372,8 +387,11 @@ liste: {
     createCarousel(document.getElementById("reception-photo"), c.reception.photos, c.ui.photo);
 
     var bank = document.getElementById("bank-details"); bank.innerHTML = "";
-    SETTINGS.bank.forEach(function(r){
-      var p = document.createElement("p"); p.textContent = r.label[lang] + c.ui.sep + r.value; bank.appendChild(p);
+    SETTINGS.bank.forEach(function(acc){
+      var t = document.createElement("p"); t.className = "bank-title"; t.textContent = acc.title[lang]; bank.appendChild(t);
+      acc.rows.forEach(function(r){
+        var p = document.createElement("p"); p.textContent = r.label[lang] + c.ui.sep + r.value; bank.appendChild(p);
+      });
     });
 
     document.querySelectorAll(".lang-switch button").forEach(function(b){
