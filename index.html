@@ -84,6 +84,11 @@ section p{ margin: 0 0 16px; text-align: justify; hyphens: auto; -webkit-hyphens
 .carousel-frame .slide img{ width: 100%; height: 100%; object-fit: cover; display: block; }
 .carousel-frame .slide.placeholder{ display: flex; align-items: center; justify-content: center; font-size: 0.95rem; text-align: center; padding: 12px; }
 
+/* ---------- Texte de la réception (paragraphes + listes) ---------- */
+.rich ul{ margin: 0 0 16px; padding-left: 1.3em; }
+.rich li{ margin-bottom: 4px; }
+.rich strong{ font-weight: bold; }
+
 /* ---------- Infos (cérémonie / réception) ---------- */
 .info p{ margin: 0 0 8px; }
 .info .maps{ display: inline-block; margin-top: 6px; color: var(--text); }
@@ -144,11 +149,10 @@ footer p{ margin: 0; }
     <section id="reception">
       <h2 data-t="reception.title"></h2>
       <div id="reception-photo"></div>
-      <p data-t="reception.intro"></p>
+      <div class="rich" id="reception-intro"></div>
       <div class="info">
         <p><span data-t="ui.heure"></span> <span data-t="reception.heure"></span></p>
         <p><span data-t="ui.lieu"></span> <span data-t="reception.lieu"></span></p>
-        <p><span data-t="ui.programme"></span> <span data-t="reception.programme"></span></p>
         <a class="maps" id="reception-maps" target="_blank" rel="noopener" data-t="ui.maps"></a>
       </div>
     </section>
@@ -183,7 +187,7 @@ var SETTINGS = {
   // Liens Google Maps. Collez le lien exact (bouton « Partager » dans
   // Google Maps). Laissez "" pour masquer le lien.
   ceremonieMaps: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Église Saint-Jean-Baptiste de Grenelle, 14 Place Étienne Pernet, 75015 Paris"),
-  receptionMaps: "https://maps.app.goo.gl/U4JDks95wahi8Jmv8"+ encodeURIComponent("Les Érables, 15 Bis Rue Marcel Allégot, 92190 Meudon"),
+  receptionMaps: "https://maps.app.goo.gl/U4JDks95wahi8Jmv8",
 
   // Coordonnées bancaires (liste de noces)
   bank: [
@@ -219,11 +223,10 @@ var SITE_CONTENT = {
       heure: "14h30",
       lieu: "Église Saint Jean-Baptiste de Grenelle - 14 Place Étienne Pernet, 75015 Paris (Métro ligne 8 - Félix Faure)"
     },
-    
-reception: {
-  title: "La réception",
+    reception: {
+      title: "La réception",
   photos: ["PHOTO-2026-12-08-20-41-51.jpg", "IMG_0553.jpg", "SALON DIRECTOIRE 2.JPG"],
-  intro: <>
+  intro: `
     <p>On se retrouve pour la réception à <strong>Meudon</strong> ! </p>
     <p>Petit point culture : cet hôtel particulier a été construit en 1890, sur les anciens terrains du château de Bellevue, qui appartenait autrefois à la marquise de Pompadour, favorite de Louis XV.</p>
     <p><strong>Pour venir :</strong></p>
@@ -237,7 +240,7 @@ reception: {
       <li>Juste devant les Érables : parking gratuit, avec des places disponibles après 19h30.</li>
       <li>Dans les rues autour : vous trouverez aussi des places pour vous garer.</li>
     </ul>
-  </>,
+  `,
   heure: "à partir de 18h",
   lieu: "Les Érables"
 },
@@ -276,7 +279,7 @@ liste: {
     reception: {
       title: "Il ricevimento",
       photos: ["PHOTO-2026-12-08-20-41-51.jpg","IMG_0553.jpg","SALON DIRECTOIRE 2.JPG"],
-      intro: <>
+      intro: `
     <p>Ci ritroviamo per festeggiare a <strong> Meudon</strong>! </p>
     <p>Una piccola curiosità storica: questa elegante dimora è stata costruita nel 1890, sui terreni dell'antico castello di Bellevue, che un tempo apparteneva alla marchesa di Pompadour, favorita di Luigi XV.</p>
     <p><strong>Come arrivare:</strong></p>
@@ -290,7 +293,7 @@ liste: {
       <li>Proprio davanti agli Érables: parcheggio gratuito, con posti disponibili dopo le 19:30.</li>
       <li>Nelle strade circostanti: troverete anche altri posti dove parcheggiare.</li>
     </ul>
-  </>,,
+  `,
       heure: "dalle 18",
       lieu: "Les Érables"
     },
@@ -354,6 +357,8 @@ liste: {
       if (typeof v === "string") el.textContent = v;
     });
     document.querySelectorAll("nav button[data-tab]").forEach(function(b){ b.textContent = c.nav[b.getAttribute("data-tab")]; });
+
+    document.getElementById("reception-intro").innerHTML = c.reception.intro;
 
     var ht = document.getElementById("histoire-text"); ht.innerHTML = "";
     c.histoire.paragraphs.forEach(function(p){ var el = document.createElement("p"); el.textContent = p; ht.appendChild(el); });
