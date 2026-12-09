@@ -52,8 +52,14 @@ header{ padding: 40px 0 0; }
 .lang-switch button[aria-pressed="true"]{ opacity: 1; }
 
 /* ---------- Index ---------- */
-nav{ display: flex; flex-wrap: wrap; gap: 8px 6px; margin: var(--gap) 0 0 -16px; }
+nav{
+  display: flex; flex-wrap: nowrap; gap: 6px; margin: var(--gap) 0 0 -16px;
+  overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain;
+  scroll-behavior: smooth; padding: 2px 0;
+}
 nav::-webkit-scrollbar{ display: none; }
+nav button{ flex: 0 0 auto; }
 nav button{
   background: none; border: 1px solid transparent; font-family: inherit; font-size: 1em; line-height: 1.2;
   color: var(--text); cursor: pointer; padding: 4px 16px; white-space: nowrap; border-radius: 999px;
@@ -231,32 +237,140 @@ var SETTINGS = {
   registry: [
     {
       id: "lit",
-      name: { fr: "Un lit king size de 5 mètres", it: "Un letto king size di 5 metri" },
+      name: { fr: "Lit", it: "Letto matrimoniale" },
       desc: { fr: "Pour que Justine dorme en diagonale sans scrupule.", it: "Perché Justine possa dormire in diagonale senza sensi di colpa." },
-      goal: 800, currency: "EUR", image: ""
+      goal: 600, currency: "CHF", image: ""
     },
     {
       id: "table-chaises",
       name: { fr: "Une table et des chaises", it: "Un tavolo e delle sedie" },
-      desc: { fr: "", it: "" },
-      goal: 500, currency: "EUR", image: ""
-    },
-    {
-      id: "bouilloire",
-      name: { fr: "Une bouilloire", it: "Un bollitore" },
-      desc: { fr: "On peut faire beaucoup de choses avec une bouilloire.", it: "Con un bollitore si possono fare un sacco di cose." },
-      goal: 40, currency: "EUR", image: ""
-    },
-    {
-      id: "imprimante",
-      name: { fr: "L'imprimante arc-en-ciel", it: "La stampante arcobaleno" },
-      desc: { fr: "Le rêve de Nicolò.", it: "Il sogno di Nicolò." },
+      desc: { fr: "Pour les dîners risotto avec les amis", it: "Per le cene risotto con gli amici" },
       goal: 600, currency: "CHF", image: ""
+    },
+    {
+      id: "matelas",
+      name: { fr: "Matelas et couette", it: "Materasso e piumone" },
+      desc: { fr: "Couette chaude pour nuits suisses froides", it: "Piumone caldo per notte svizzere fredde" },
+      goal: 600, currency: "CHF", image: ""
+    },
+    {
+      id: "draps",
+      name: { fr: "Draps", it: "Lenzuola" },
+      desc: { fr: "On hésite entre des draps à motifs Minions ou Winnie l'Ourson", it: "Esitiamo tra a motivi di Minions od Winnie the Pooh." },
+      goal: 250, currency: "CHF", image: ""
+    },
+    {
+      id: "coussins",
+      name: { fr: "Coussins", it: "Cuscini" },
+      desc: { fr: "Avec nos têtes imprimées dessus", it: "Con le nostre belle teste stampate su" },
+      goal: 200, currency: "CHF", image: ""
+    },
+    {
+      id: "table de nuit",
+      name: { fr: "Tables de nuit", it: "Comodini" },
+      desc: { fr: "Pour mettre nos verres à dentiers", it: "Per mettere la dentiera" },
+      goal: 200, currency: "CHF", image: ""
+    },
+    {
+      id: "armoire",
+      name: { fr: "Armoire", it: "Armadio" },
+      desc: { fr: "Pour ranger les 300 t-shirt blancs de Nicolò", it: "Per mettere le 300 magliette bianche di Nic" },
+      goal: 500, currency: "CHF", image: ""
+    },
+    {
+      id: "bibliothèque",
+      name: { fr: "Bibliothèque", it: "Libreria" },
+      desc: { fr: "Pour mettre les manuels de statistiques et les livres de photos", it: "Per mettere i libri di statistica e di fotografia" },
+      goal: 300, currency: "CHF", image: ""
+    },
+    {
+      id: "table basse",
+      name: { fr: "Table basse", it: "Tavolo da soggiorno" },
+      desc: { fr: "Pour les apéros avec apéricubes", it: "Per gli aperitivi con i tarallini" },
+      goal: 100, currency: "CHF", image: ""
+    },
+    {
+      id: "divanoletto",
+      name: { fr: "Clic-clac", it: "Divanoletto" },
+      desc: { fr: "Pour accueillir les amis sans-abris", it: "Per accogliere gli amici senza tetti" },
+      goal: 1000, currency: "CHF", image: ""
+    },
+    {
+      id: "lampes",
+      name: { fr: "Lampes", it: "Lampadari" },
+      desc: { fr: "Marre des bougies", it: "Basta le candele." },
+      goal: 500, currency: "CHF", image: ""
+    },
+    {
+      id: "projecteur",
+      name: { fr: "Projecteur", it: "Proiettore" },
+      desc: { fr: "Pour regarder Shreck 3", it: "Per guardare Shrek 3" },
+      goal: 400, currency: "CHF", image: ""
+    },
+    {
+      id: "aspirateur",
+      name: { fr: "Aspirateur", it: "Aspirapolvere" },
+      desc: { fr: "Pour que Nicolò fasse le ménage", it: "Così Nicolò fa le pulizie" },
+      goal: 300, currency: "CHF", image: ""
+    },
+    {
+      id: "plats_couverts",
+      name: { fr: "Service plats et couverts", it: "Servizio piatti e posate" },
+      desc: { fr: "Qui se lavent tous seuls", it: "Che si auto-lavano" },
+      goal: 500, currency: "CHF", image: ""
+    },
+    {
+      id: "verres",
+      name: { fr: "Verres", it: "Calici" },
+      desc: { fr: "Pour boire du coca zéro", it: "Per bere la coca zéro" },
+      goal: 100, currency: "CHF", image: ""
+    },
+    {
+      id: "bollitore",
+      name: { fr: "Bouilloire", it: "Bollitore" },
+      desc: { fr: "Pour cuire les pâtes", it: "Per cuocere la pasta" },
+      goal: 50, currency: "CHF", image: ""
+    },
+     {
+      id: "couteaux-cuisine",
+      name: { fr: "Couteaux de cuisine", it: "Coltelli di da cucina" },
+      desc: { fr: "Pour manger des biftecks plein de fer", it: "Per mangiare la carne ricca di ferro" },
+      goal: 50, currency: "CHF", image: ""
+    },
+    {
+      id: "serviettes",
+      name: { fr: "Serviettes de bain", it: "Asciugamani" },
+      desc: { fr: "Pour être secs", it: "Per essere asciutti" },
+      goal: 100, currency: "CHF", image: ""
+    },
+    {
+      id: "pentole",
+      name: { fr: "Casseroles et poêles", it: "Set di pentole" },
+      desc: { fr: "Pour un risotto bien cuit", it: "Per un risotto bello scotto" },
+      goal: 300, currency: "CHF", image: ""
+    },
+    {
+      id: "impastatrice",
+      name: { fr: "Pétrisseur", it: "Impastatrice" },
+      desc: { fr: "Pour faire la baguette", it: "Per fare il pane del Mulino Spadoni" },
+      goal: 200, currency: "CHF", image: ""
+    },
+    {
+      id: "boite-a-outils",
+      name: { fr: "Boîte à outils", it: "Cassetta degli attrezzi" },
+      desc: { fr: "Quelqu'un sait bricoler?", it: "Qualcuno sa come si usa?" },
+      goal: 100, currency: "CHF", image: ""
+    },
+    {
+      id: "perceuse",
+      name: { fr: "Perceuse", it: "Avvitatore" },
+      desc: { fr: "Pour percer les oreilles de Nicolò", it: "Per fare i bucchi alle orecchie di Nicolò" },
+      goal: 100, currency: "CHF", image: ""
     },
     {
       id: "cheddar",
       name: { fr: "Voyage de noces à Cheddar (UK)", it: "Viaggio di nozze a Cheddar (UK)" },
-      desc: { fr: "Pour nos aventures fromagères.", it: "Per le nostre avventure casearie." },
+      desc: { fr: "Voyage lactose-free.", it: "Viaggio senza lattosio" },
       goal: 1500, currency: "EUR", image: ""
     }
   ],
@@ -342,8 +456,8 @@ var SITE_CONTENT = {
 liste: {
   title: "La liste de noces",
   message: [
-    "Nous emménagerons ensemble qu’en novembre 2027, une fois que Justine aura fini de vivre sa meilleure vie à Maastricht. Vous pouvez contribuer à l’un de nos objets ci-dessous (en CHF ou en EUR). Votre générosité nous aidera à poser les premières pierres de notre jeune foyer : un lit, des chaises, une table et une bouilloire. On peut faire beaucoup de choses avec une bouilloire.",
-    "Chaque contribution nous fera très plaisir. Et surtout, aucune obligation : votre présence à nos côtés est déjà le plus beau des cadeaux ! On le pense vraiment, on le dit pas pour faire semblant d'être sympa. On n'est pas sympas."
+    "Nous emménagerons ensemble qu’en novembre 2027, une fois que Justine aura fini de vivre sa meilleure vie à Maastricht. Vous pouvez contribuer à l’un de nos objets ci-dessous (en CHF ou en EUR). ",
+    "Chaque contribution nous fera très plaisir, et nous aidera à construire notre chez-nous. Et surtout, aucune obligation : votre présence à nos côtés est déjà le plus beau des cadeaux ! On le pense vraiment, on le dit pas pour faire semblant d'être sympa. On n'est pas sympas."
   ]
 },
     rsvp: {
@@ -409,7 +523,7 @@ liste: {
     liste: {
       title: "Lista nozze",
       message: [
-    "Andremo a vivere insieme solo a novembre 2027, quando Justine avrà finalmente finito di spassarsela a Maastricht. Se vi fa piacere, potete fare una piccola donazione ad uno dei oggetti qui sotto (in CHF o in EUR). Il vostro contributo ci aiuterà a mettere su casa e a comprare le cose fondamentali per il nostro futuro nido: un letto, delle sedie, un tavolo e un bollitore. Con un bollitore si possono fare un sacco di cose.",
+    "Andremo a vivere insieme solo a novembre 2027, quando Justine avrà finalmente finito di spassarsela a Maastricht. Se vi fa piacere, potete fare una piccola donazione ad uno dei oggetti qui sotto (in CHF o in EUR). Il vostro contributo ci aiuterà a mettere su casa e a comprare le cose fondamentali per il nostro futuro nido",
    "Ogni contributo sarà super apprezzato. E soprattutto, nessun obbligo: avervi accanto a noi sarà già il regalo più bello! E lo pensiamo davvero, non lo diciamo tanto per fare i tipi simpatici. Non siamo simpatici."
   ]
     },
@@ -550,6 +664,9 @@ liste: {
     document.querySelectorAll("main > section").forEach(function(s){ s.classList.toggle("active", s.id === name); });
     TABS.forEach(function(n){ document.body.classList.remove("bg-" + n); });
     document.body.classList.add("bg-" + name);
+    // fait glisser l'index pour que l'onglet choisi soit visible
+    var sel = document.querySelector('nav button[data-tab="' + name + '"]');
+    if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
   }
 
   function applyLang(lang){
