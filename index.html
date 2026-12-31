@@ -25,7 +25,7 @@ body{
   background: var(--bg-histoire);
   color: var(--text);
   font-family: "Times New Roman", Times, serif;
-  font-size: clamp(0.85rem, 0.85rem, 1.35rem);
+  font-size: clamp(1.05rem, 0.85rem + 0.45vw, 1.35rem);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.5s ease;
@@ -65,7 +65,7 @@ nav button{
   color: var(--text); cursor: pointer; padding: 4px 16px; white-space: nowrap; border-radius: 999px;
   transition: border-color 0.2s ease;
 }
-@media (max-width: 600px){ nav button{ font-size: 1.3em; padding: 3px 12px; } nav{ margin-left: -12px; } }
+@media (max-width: 600px){ nav button{ font-size: 1em; padding: 3px 12px; } nav{ margin-left: -12px; } }
 nav button:hover{ border-color: rgba(0,0,0,0.25); }
 nav button[aria-selected="true"]{ font-style: italic; font-weight: normal; border-color: var(--line); }
 
